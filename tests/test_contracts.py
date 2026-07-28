@@ -1,5 +1,6 @@
 import json
 import pathlib
+import re
 import unittest
 from datetime import datetime
 
@@ -65,6 +66,30 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertLess(budget, sources)
         self.assertLess(sources, eclipse)
         self.assertLess(eclipse, schedule_end)
+        final_fragment = html[eclipse:schedule_end]
+        self.assertRegex(final_fragment, r'id="eclipse-brief"[^>]*></section>\s*$')
+
+    def test_small_accent_text_meets_wcag_aa_contrast(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+
+        def css_color(variable):
+            match = re.search(rf"{re.escape(variable)}:\s*(#[0-9a-fA-F]{{6}})", css)
+            if match is None:
+                self.fail(f"Fehlende CSS-Farbvariable: {variable}")
+            return match.group(1)
+
+        def luminance(color):
+            channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+            linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        def contrast(foreground, background):
+            lighter, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
+            return (lighter + 0.05) / (darker + 0.05)
+
+        accent = css_color("--sun")
+        self.assertGreaterEqual(contrast(accent, css_color("--paper")), 4.5)
+        self.assertGreaterEqual(contrast(accent, "#ffffff"), 4.5)
 
 
 if __name__ == "__main__":
