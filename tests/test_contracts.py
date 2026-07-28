@@ -54,6 +54,18 @@ class StaticSiteContractTests(unittest.TestCase):
         for marker in ('id="map"', 'id="schedule"', 'data-day-filter', 'leaflet', 'aria-label="tagesfilter"'):
             self.assertIn(marker, html.lower())
 
+    def test_eclipse_brief_is_the_final_schedule_section(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        schedule_list = html.index('id="schedule-list"')
+        budget = html.index('id="budget"')
+        sources = html.index('id="sources"')
+        eclipse = html.index('id="eclipse-brief"')
+        schedule_end = html.index('</aside>')
+        self.assertLess(schedule_list, budget)
+        self.assertLess(budget, sources)
+        self.assertLess(sources, eclipse)
+        self.assertLess(eclipse, schedule_end)
+
 
 if __name__ == "__main__":
     unittest.main()
