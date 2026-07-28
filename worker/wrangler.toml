@@ -1,0 +1,10 @@
+name = "madrid-eclipse-telegram-bot"
+main = "src/index.js"
+compatibility_date = "2026-07-28"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "brutozbrutaloz"
+GITHUB_REPO = "madrid-eclipse-trip"
+GITHUB_BRANCH = "main"
+SITE_URL = "https://brutozbrutaloz.github.io/madrid-eclipse-trip/"

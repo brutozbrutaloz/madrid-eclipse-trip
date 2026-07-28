@@ -1,0 +1,15 @@
+{
+  "name": "madrid-eclipse-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "webhook": "node scripts/set-webhook.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.114.0"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-07-28T21:30:00+02:00",
+  "trip": {
+    "title": "Madrid mit totaler Sonnenfinsternis",
+    "subtitle": "Günstig, entspannt und mit viel freier Zeit",
+    "arrival": "2026-08-09T09:15:00+02:00",
+    "departure": "2026-08-14T22:15:00+02:00",
+    "timezone": "Europe/Madrid",
+    "hotel": {
+      "name": "Unterkunft Villaverde / Polígono Marconi",
+      "address": "Calle Laguna del Marquesado 11, Villaverde, 28021 Madrid",
+      "lat": 40.333758,
+      "lon": -3.703949,
+      "coordinateNote": "OSM-Straßenposition; den exakten Hauseingang vor Ort prüfen.",
+      "nearestTransit": "San Cristóbal Industrial (C3), ungefähr 10–15 Minuten zu Fuß"
+    }
+  },
+  "budget": {
+    "currency": "EUR",
+    "estimatedPerPerson": 143,
+    "rangePerPerson": "125–165 €",
+    "items": [
+      { "label": "Essen & Picknicks", "amount": 90, "note": "ca. 15 € pro Tag mit Supermarkt, Menú del día und günstigen Abendessen" },
+      { "label": "Nahverkehr & Flughafen", "amount": 38, "note": "Schätzwert; Mehrfahrten-/Cercanías-Tarife vor Kauf vergleichen" },
+      { "label": "ISO-zertifizierte Finsternisbrille", "amount": 3, "note": "vorab kaufen, nicht improvisieren" },
+      { "label": "Puffer", "amount": 12, "note": "Wasser, Schließfach oder spontane Kleinigkeit" }
+    ],
+    "excluded": ["Unterkunft", "Flüge", "kostenpflichtige Sonderausstellungen", "Taxi oder Mietwagen zur Natur-Alternative Sigüenza/Pelegrina"],
+    "priceNote": "Planungswerte, geprüft am 28.07.2026. Öffnungszeiten, Fahrpläne und Preise vor Ort erneut bestätigen."
+  },
+  "eclipse": {
+    "primary": "Parque Fuente de la Niña, Guadalajara",
+    "why": "Vollständige Totalität mit offenem Gelände und Rückfahrt nach Madrid ohne zusätzliche Übernachtung.",
+    "officialLocalTimesCEST": {
+      "partialStart": "19:36:18",
+      "totalityStart": "20:31:16",
+      "maximum": "20:31:50",
+      "totalityEnd": "20:32:23",
+      "sunset": "21:14:45",
+      "duration": "1 Minute 7 Sekunden",
+      "sunElevation": "7,08°",
+      "azimuth": "283,54°"
+    },
+    "safety": "Bis zur vollständigen Totalität und sofort danach ausschließlich durch eine unbeschädigte, ISO-12312-2-konforme Sonnenfinsternisbrille schauen. Keine Sonnenbrille, Kamera oder Fernglas ohne geeigneten Filter verwenden.",
+    "weatherFallback": "Am 11.08. abends Bewölkung prüfen. Nur bei klarer, verlässlich erreichbarer Alternative umplanen; die Rückfahrt nach Villaverde muss bestehen bleiben.",
+    "rejectedOption": "Cercedilla liegt zwar in der Totalitätszone, aber das offizielle IGN-Sichtprofil meldet, dass die tief stehende Sonne dort durch das Gelände verdeckt wird.",
+    "natureUpgrade": "Sigüenza/Pelegrina bietet 1:37 Minuten Totalität in stärkerer Naturkulisse. Nur wählen, wenn Rückfahrt, Auto oder Übernachtung verbindlich gesichert ist.",
+    "source": "https://visualizadores.ign.es/eclipses/2026"
+  },
+  "sources": [
+    { "label": "IGN – offizieller Eclipse-Visualisierer", "url": "https://visualizadores.ign.es/eclipses/2026" },
+    { "label": "IGN – Informationen zur Sonnenfinsternis 2026", "url": "https://eclipses.ign.es/eclipse-total-sol-de-12-de-agosto-2026.html" },
+    { "label": "Renfe Cercanías Madrid – Fahrpläne", "url": "https://www.renfe.com/es/en/suburban/suburban-madrid/timetables" },
+    { "label": "Museo del Prado – Besuchsinformation", "url": "https://www.museodelprado.es/en/visit-the-museum" },
+    { "label": "Museo Reina Sofía – Besuchsinformation", "url": "https://www.museoreinasofia.es/visita" }
+  ],
+  "days": [
+    {
+      "date": "2026-08-09",
+      "label": "So, 9. August",
+      "theme": "Ankommen ohne Stress",
+      "color": "#d75b35",
+      "events": [
+        { "id": "flight-arrival", "start": "09:15", "end": "10:00", "title": "Landung & Gepäck", "place": "Flughafen Madrid-Barajas", "note": "Terminal prüfen. Nach der Gepäckausgabe Richtung T4/Cercanías; bei T1–T3 den kostenlosen Terminalbus einplanen.", "cost": 0, "lat": 40.495227, "lon": -3.573373, "type": "anchor", "durationMinutes": 45, "modeToNext": "transit" },
+        { "id": "airport-transfer", "start": "10:00", "end": "11:45", "title": "Günstig nach Villaverde", "place": "Barajas → Atocha → San Cristóbal Industrial", "note": "Cercanías über Atocha ist die günstige Hauptidee; Verbindung nach Landung live prüfen. Danach etwa 10–15 Minuten zu Fuß.", "cost": 4, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 105, "modeToNext": "walk" },
+        { "id": "hotel-arrival", "start": "11:45", "end": "12:30", "title": "Gepäck abstellen / Check-in klären", "place": "Calle Laguna del Marquesado 11", "note": "Falls das Zimmer noch nicht bereit ist: nur Gepäck abgeben und leicht starten.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "arrival-lunch", "start": "12:30", "end": "13:30", "title": "Einfaches Mittagessen", "place": "Villaverde", "note": "Bäckerei, Supermarkt oder günstiges Tagesmenü nahe der Unterkunft; kein langer Innenstadtweg.", "cost": 8, "lat": 40.341517, "lon": -3.711587, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "arrival-free", "start": "13:30", "end": "16:30", "title": "Freie Zeit & Siesta", "place": "Unterkunft", "note": "Duschen, ausruhen, spontan einkaufen. Dieser Block schützt den ersten Tag vor Verspätungen.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "free", "durationMinutes": 180, "modeToNext": "transit" },
+        { "id": "old-town-first-walk", "start": "17:15", "end": "19:15", "title": "Sol, Plaza Mayor & Altstadt", "place": "Puerta del Sol", "note": "Kostenloser Orientierungsspaziergang. Mercado San Miguel nur anschauen; Essen dort ist meist teurer.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
+        { "id": "arrival-dinner", "start": "19:15", "end": "20:15", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "arrival-return", "start": "20:15", "end": "21:15", "title": "Früh zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "label": "Mo, 10. August",
+      "theme": "Retiro & Prado zum Nulltarif",
+      "color": "#287f73",
+      "events": [
+        { "id": "day2-commute", "start": "09:15", "end": "10:00", "title": "C3 nach Atocha", "place": "Atocha", "note": "10–15 Minuten Fußweg zur Station plus Bahn-Puffer.", "cost": 2, "lat": 40.406975, "lon": -3.688601, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "retiro-morning", "start": "10:00", "end": "12:15", "title": "Retiro im kühleren Vormittag", "place": "Parque del Retiro", "note": "Palacio de Cristal von außen, See und schattige Wege; kostenlos, Wasser auffüllen.", "cost": 0, "lat": 40.414946, "lon": -3.683285, "type": "activity", "durationMinutes": 135, "modeToNext": "walk" },
+        { "id": "day2-lunch", "start": "12:30", "end": "13:30", "title": "Menú del día", "place": "Barrio de las Letras", "note": "In Nebenstraßen nach einem ausgeschriebenen Tagesmenü suchen; Ziel 11–14 €.", "cost": 13, "lat": 40.415269, "lon": -3.700892, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "day2-free", "start": "13:30", "end": "17:30", "title": "Freier Nachmittag", "place": "Barrio de las Letras", "note": "Siesta, Cafépause oder spontan CaixaForum/Atocha. Keine Reservierung nötig.", "cost": 0, "lat": 40.415269, "lon": -3.700892, "type": "free", "durationMinutes": 240, "modeToNext": "walk" },
+        { "id": "prado-free", "start": "18:00", "end": "20:00", "title": "Prado – kostenloses Zeitfenster", "place": "Museo del Prado", "note": "Früh anstellen und aktuelle Gratiszeiten vorher prüfen; Fokus auf wenige Säle statt Vollprogramm.", "cost": 0, "lat": 40.413793, "lon": -3.692041, "type": "activity", "durationMinutes": 120, "modeToNext": "walk", "source": "https://www.museodelprado.es/en/visit-the-museum" },
+        { "id": "day2-dinner", "start": "20:15", "end": "21:15", "title": "Günstiges Abendessen", "place": "Lavapiés", "note": "Empanada, indisches Tagesgericht oder Supermarkt-Picknick; Ziel 8–12 €.", "cost": 10, "lat": 40.408454, "lon": -3.700661, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "day2-return", "start": "21:15", "end": "22:00", "title": "Rückfahrt nach Villaverde", "place": "Unterkunft", "note": "Atocha → San Cristóbal Industrial, anschließend zu Fuß.", "cost": 2, "lat": 40.333758, "lon": -3.703949, "type": "transit", "durationMinutes": 45 }
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "label": "Di, 11. August",
+      "theme": "Madrid klassisch, aber locker",
+      "color": "#ae7d20",
+      "events": [
+        { "id": "day3-commute", "start": "09:30", "end": "10:15", "title": "In die Altstadt", "place": "Puerta del Sol", "note": "C3 bis Sol oder Atocha und weiter zu Fuß – live die einfachste Verbindung wählen.", "cost": 2, "lat": 40.416863, "lon": -3.703876, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "austrias-walk", "start": "10:15", "end": "12:15", "title": "Madrid de los Austrias", "place": "Plaza Mayor", "note": "Plaza Mayor, Almudena und Königspalast von außen. Schattenpausen bewusst nutzen.", "cost": 0, "lat": 40.419455, "lon": -3.704468, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
+        { "id": "day3-lunch", "start": "12:15", "end": "13:15", "title": "Mittagsangebot statt Touristencafé", "place": "La Latina", "note": "2–3 Straßen von der Plaza Mayor weggehen; Preislimit vorher setzen.", "cost": 12, "lat": 40.4112, "lon": -3.708, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "day3-free", "start": "13:15", "end": "17:15", "title": "Vier Stunden frei", "place": "Madrid Zentrum", "note": "Zurück ins Hotel, bummeln oder komplett pausieren. Der Abend bleibt trotzdem entspannt.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "free", "durationMinutes": 240, "modeToNext": "transit" },
+        { "id": "casa-campo", "start": "17:30", "end": "19:30", "title": "Casa de Campo & See", "place": "Lago de la Casa de Campo", "note": "Naturpause in Madrid; kostenlos. Bei großer Hitze kürzen und mehr Wasser mitnehmen.", "cost": 0, "lat": 40.4188, "lon": -3.732686, "type": "activity", "durationMinutes": 120, "modeToNext": "transit" },
+        { "id": "day3-dinner", "start": "20:00", "end": "21:00", "title": "Abendessen nahe Atocha", "place": "Lavapiés", "note": "Früh essen, damit die Vorbereitung auf den Finsternistag ruhig bleibt.", "cost": 10, "lat": 40.408454, "lon": -3.700661, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "eclipse-prep", "start": "21:00", "end": "22:00", "title": "Finsternis-Check im Hotel", "place": "Unterkunft", "note": "Brillen, Wasser, Powerbank, Picknick, Offline-Karte und Renfe-Verbindungen prüfen. Wetterentscheidung erst am nächsten Tag finalisieren.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 60 }
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "label": "Mi, 12. August",
+      "theme": "Totale Sonnenfinsternis",
+      "color": "#6d4aa3",
+      "events": [
+        { "id": "eclipse-slow-morning", "start": "09:00", "end": "11:00", "title": "Langsamer Vormittag", "place": "Unterkunft", "note": "Ausschlafen und Energie sparen. Heute zählt der Abend.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "free", "durationMinutes": 120, "modeToNext": "walk" },
+        { "id": "eclipse-groceries", "start": "11:00", "end": "12:00", "title": "Picknick & Wasser einkaufen", "place": "Villaverde Alto", "note": "Mindestens 1,5 l Wasser pro Person, salziger Snack, Obst und belegtes Brot. Keine Kühlung voraussetzen.", "cost": 8, "lat": 40.341517, "lon": -3.711587, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "eclipse-lunch", "start": "12:00", "end": "13:00", "title": "Frühes leichtes Mittagessen", "place": "Unterkunft", "note": "Nicht zu schwer essen; Rest des Picknicks für Guadalajara einpacken.", "cost": 5, "lat": 40.333758, "lon": -3.703949, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "eclipse-outbound", "start": "13:15", "end": "15:15", "title": "Mit großem Puffer nach Guadalajara", "place": "San Cristóbal Industrial → Atocha → Guadalajara", "note": "C3 bis Atocha, dort auf C2/C8 Richtung Guadalajara wechseln. Exakte Verbindung am Vortag in Renfe prüfen; bei Störungen früh reagieren.", "cost": 7, "lat": 40.644084, "lon": -3.182253, "type": "transit", "durationMinutes": 120, "modeToNext": "walk", "source": "https://www.renfe.com/es/en/suburban/suburban-madrid/timetables" },
+        { "id": "guadalajara-old-town", "start": "15:30", "end": "16:30", "title": "Palacio del Infantado & kurzer Stadtblick", "place": "Palacio del Infantado", "note": "Nur außen, wenn geschlossen oder voll. Der Finsternisplatz hat Vorrang.", "cost": 0, "lat": 40.63579, "lon": -3.168849, "type": "activity", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "eclipse-picnic", "start": "16:30", "end": "17:15", "title": "Picknick im Schatten", "place": "Parque de la Concordia", "note": "Ruhig essen, Wasser auffüllen und danach ohne Eile zum Beobachtungsplatz.", "cost": 0, "lat": 40.63063, "lon": -3.162528, "type": "food", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "eclipse-walk", "start": "17:15", "end": "18:00", "title": "Zum offenen Beobachtungsplatz", "place": "Parque Fuente de la Niña", "note": "Vor Ort eine freie Sicht nach West-Nordwest (Azimut etwa 284°) wählen; nicht zwischen hohen Bäumen oder Gebäuden bleiben.", "cost": 0, "lat": 40.627287, "lon": -3.153376, "type": "activity", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "eclipse-buffer", "start": "18:00", "end": "19:30", "title": "90 Minuten Standort- & Sicherheitsbuffer", "place": "Parque Fuente de la Niña", "note": "Horizont testen, Brillen kontrollieren, Rückweg merken. Wenn der Platz ungeeignet ist, jetzt – nicht um 20:20 – in offeneres Gelände wechseln.", "cost": 0, "lat": 40.627287, "lon": -3.153376, "type": "buffer", "durationMinutes": 90, "modeToNext": "walk" },
+        { "id": "eclipse-partial", "start": "19:36", "end": "20:30", "title": "Partielle Phase", "place": "Parque Fuente de la Niña", "note": "Durchgehend Finsternisbrille tragen. Fotos nur mit geeignetem Sonnenfilter; Augen haben Vorrang.", "cost": 0, "lat": 40.627287, "lon": -3.153376, "type": "eclipse", "durationMinutes": 54, "modeToNext": "walk", "source": "https://visualizadores.ign.es/eclipses/2026" },
+        { "id": "eclipse-totality", "start": "20:31", "end": "20:33", "title": "Totalität · 1 Minute 7 Sekunden", "place": "Guadalajara", "note": "Offiziell 20:31:16–20:32:23 CEST. Nur während vollständiger Totalität darf die Brille kurz abgesetzt werden; bei erster heller Sonnensichel sofort wieder aufsetzen.", "cost": 0, "lat": 40.627287, "lon": -3.153376, "type": "eclipse", "durationMinutes": 2, "modeToNext": "walk", "source": "https://visualizadores.ign.es/eclipses/2026" },
+        { "id": "eclipse-return-buffer", "start": "20:45", "end": "22:45", "title": "Rückweg mit Reserve", "place": "Guadalajara → Atocha → Villaverde", "note": "Spätestens 20:45 losgehen. Zu Fuß/Bus zur Station, Cercanías nach Atocha, dort C3. Letzte Verbindungen am 11.08. verbindlich speichern; bei Ausfall Taxi nur als Notfallbudget.", "cost": 7, "lat": 40.333758, "lon": -3.703949, "type": "transit", "durationMinutes": 120 }
+      ]
+    },
+    {
+      "date": "2026-08-13",
+      "label": "Do, 13. August",
+      "theme": "Langsam, grün und Kunst",
+      "color": "#3c6f9c",
+      "events": [
+        { "id": "day5-free-morning", "start": "10:00", "end": "12:00", "title": "Freier später Vormittag", "place": "Unterkunft", "note": "Ausschlafen nach der Finsternis. Kein Wecker-Urlaubstag.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "free", "durationMinutes": 120, "modeToNext": "transit" },
+        { "id": "day5-commute", "start": "12:00", "end": "12:45", "title": "Nach Embajadores", "place": "Mercado de San Fernando", "note": "C3/Bus-Verbindung live wählen; kurze Wege für den Rest des Tages.", "cost": 2, "lat": 40.40767, "lon": -3.703667, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "day5-lunch", "start": "13:00", "end": "14:00", "title": "Günstiges Markt-Mittagessen", "place": "Mercado de San Fernando", "note": "Preise erst vergleichen, dann bestellen; alternativ Supermarkt-Picknick.", "cost": 12, "lat": 40.40767, "lon": -3.703667, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "madrid-rio", "start": "14:00", "end": "17:00", "title": "Madrid Río & Matadero", "place": "Madrid Río", "note": "Langer, kostenloser Spaziergang mit Schattenpausen; bei Hitze direkt ins Matadero ausweichen.", "cost": 0, "lat": 40.400597, "lon": -3.720755, "type": "activity", "durationMinutes": 180, "modeToNext": "transit" },
+        { "id": "day5-free-afternoon", "start": "17:00", "end": "18:30", "title": "Freies Zeitfenster", "place": "Atocha / Lavapiés", "note": "Café, Pause oder früher zum Museum. Nichts ist reservierungspflichtig.", "cost": 0, "lat": 40.408454, "lon": -3.700661, "type": "free", "durationMinutes": 90, "modeToNext": "walk" },
+        { "id": "reina-free", "start": "19:00", "end": "21:00", "title": "Reina Sofía – Gratiszeit prüfen", "place": "Museo Reina Sofía", "note": "Aktuelle Gratiszeiten vorher bestätigen. Guernica zuerst, danach nur nach Energie.", "cost": 0, "lat": 40.40805, "lon": -3.694422, "type": "activity", "durationMinutes": 120, "modeToNext": "walk", "source": "https://www.museoreinasofia.es/visita" },
+        { "id": "day5-dinner-return", "start": "21:00", "end": "22:30", "title": "Schnelles Abendessen & Hotel", "place": "Atocha → Villaverde", "note": "Take-away oder Supermarkt nahe Atocha, dann C3. Ziel: 8–10 €.", "cost": 9, "lat": 40.333758, "lon": -3.703949, "type": "food", "durationMinutes": 90 }
+      ]
+    },
+    {
+      "date": "2026-08-14",
+      "label": "Fr, 14. August",
+      "theme": "Letzter Blick & sicher zum Flug",
+      "color": "#8a5b4b",
+      "events": [
+        { "id": "checkout", "start": "09:30", "end": "10:30", "title": "Auschecken & Gepäck deponieren", "place": "Unterkunft", "note": "Gepäckaufbewahrung vorher bestätigen. Falls nicht möglich: Schließfach in Atocha als Budget-Puffer nutzen.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "matadero-last", "start": "11:15", "end": "13:00", "title": "Matadero & letzter Spaziergang", "place": "Matadero Madrid", "note": "Kostenlose Außenbereiche und aktuelle freie Ausstellungen; keine lange Zusatzroute.", "cost": 0, "lat": 40.391545, "lon": -3.697663, "type": "activity", "durationMinutes": 105, "modeToNext": "walk" },
+        { "id": "departure-lunch", "start": "13:00", "end": "14:00", "title": "Letztes Menú del día", "place": "Legazpi", "note": "Sättigend mittags essen, damit am Flughafen nur ein Snack nötig ist.", "cost": 13, "lat": 40.391545, "lon": -3.697663, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "departure-free", "start": "14:00", "end": "16:30", "title": "Letzte freie Zeit", "place": "Madrid Río", "note": "Souvenir, Schattenpause oder früher zurück – bewusst ohne Pflichtprogramm.", "cost": 0, "lat": 40.400597, "lon": -3.720755, "type": "free", "durationMinutes": 150, "modeToNext": "transit" },
+        { "id": "bag-pickup", "start": "16:30", "end": "17:45", "title": "Gepäck holen & umpacken", "place": "Unterkunft", "note": "Flüssigkeiten, Dokumente und Terminal prüfen. Spätestens 18:00 wirklich los.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 75, "modeToNext": "transit" },
+        { "id": "airport-outbound", "start": "18:00", "end": "19:30", "title": "Villaverde → Flughafen", "place": "San Cristóbal Industrial → Atocha/Chamartín → T4", "note": "Cercanías-Hauptroute; für T1–T3 ab T4 den kostenlosen Terminalbus ergänzen. Bei Störung frühzeitig auf Expressbus/Taxi wechseln.", "cost": 4, "lat": 40.495227, "lon": -3.573373, "type": "transit", "durationMinutes": 90, "modeToNext": "walk" },
+        { "id": "airport-buffer", "start": "19:30", "end": "22:15", "title": "Flughafenpuffer · 2:45 Stunden", "place": "Madrid-Barajas", "note": "Check-in, Security und richtiges Gate. Mitgebrachtes leeres Wassergefäß nach der Kontrolle auffüllen.", "cost": 0, "lat": 40.495227, "lon": -3.573373, "type": "buffer", "durationMinutes": 165, "modeToNext": "walk" },
+        { "id": "flight-departure", "start": "22:15", "end": "22:45", "title": "Abflug Madrid", "place": "Flughafen Madrid-Barajas", "note": "Reise endet – buen viaje.", "cost": 0, "lat": 40.495227, "lon": -3.573373, "type": "anchor", "durationMinutes": 30 }
+      ]
+    }
+  ]
+}

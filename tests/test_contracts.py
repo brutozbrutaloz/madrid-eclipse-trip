@@ -1,0 +1,59 @@
+import json
+import pathlib
+import unittest
+from datetime import datetime
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class ItineraryContractTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((ROOT / "data" / "itinerary.json").read_text(encoding="utf-8"))
+
+    def test_trip_edges_are_exact(self):
+        self.assertEqual(self.data["trip"]["arrival"], "2026-08-09T09:15:00+02:00")
+        self.assertEqual(self.data["trip"]["departure"], "2026-08-14T22:15:00+02:00")
+        self.assertEqual(len(self.data["days"]), 6)
+
+    def test_events_have_unique_ids_and_valid_windows(self):
+        ids = []
+        for day in self.data["days"]:
+            for event in day["events"]:
+                ids.append(event["id"])
+                start = datetime.fromisoformat(f'{day["date"]}T{event["start"]}:00+02:00')
+                end = datetime.fromisoformat(f'{day["date"]}T{event["end"]}:00+02:00')
+                self.assertLess(start, end, event["id"])
+                self.assertIn("cost", event)
+                if event.get("map", True):
+                    self.assertIsInstance(event["lat"], (int, float))
+                    self.assertIsInstance(event["lon"], (int, float))
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_eclipse_anchor_is_total_and_uses_official_times(self):
+        eclipse = next(e for d in self.data["days"] for e in d["events"] if e["id"] == "eclipse-totality")
+        self.assertEqual(eclipse["start"], "20:31")
+        self.assertEqual(eclipse["end"], "20:33")
+        self.assertIn("Totalität", eclipse["title"])
+        self.assertEqual(eclipse["source"], "https://visualizadores.ign.es/eclipses/2026")
+
+    def test_required_operational_edges_and_buffers_exist(self):
+        ids = {e["id"] for d in self.data["days"] for e in d["events"]}
+        for required in {"flight-arrival", "flight-departure", "airport-buffer", "eclipse-buffer", "eclipse-return-buffer"}:
+            self.assertIn(required, ids)
+        free_hours = sum(e["durationMinutes"] for d in self.data["days"] for e in d["events"] if e["type"] == "free") / 60
+        self.assertGreaterEqual(free_hours, 8)
+
+    def test_budget_has_per_person_total_and_exclusions(self):
+        self.assertGreater(self.data["budget"]["estimatedPerPerson"], 0)
+        self.assertIn("Unterkunft", self.data["budget"]["excluded"])
+
+
+class StaticSiteContractTests(unittest.TestCase):
+    def test_site_shell_has_accessible_map_and_schedule(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for marker in ('id="map"', 'id="schedule"', 'data-day-filter', 'leaflet', 'aria-label="tagesfilter"'):
+            self.assertIn(marker, html.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()
