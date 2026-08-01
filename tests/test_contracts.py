@@ -48,6 +48,30 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertGreater(self.data["budget"]["estimatedPerPerson"], 0)
         self.assertIn("Unterkunft", self.data["budget"]["excluded"])
 
+    def test_thursday_keeps_requested_anchors_and_uses_southbound_shopping_route(self):
+        thursday = next(day for day in self.data["days"] if day["date"] == "2026-08-13")
+        events = thursday["events"]
+        self.assertEqual(
+            [event["id"] for event in events],
+            [
+                "day5-free-morning",
+                "day5-malasana-commute",
+                "day5-lunch-malasana",
+                "day5-thrift-route",
+                "day5-uniqlo",
+                "reina-free",
+                "day5-dinner-return",
+            ],
+        )
+        self.assertEqual((events[0]["start"], events[0]["end"], events[0]["title"]), ("10:00", "12:00", "Freier später Vormittag"))
+        self.assertEqual((events[5]["start"], events[5]["end"], events[5]["title"]), ("19:00", "21:00", "Reina Sofía – Gratiszeit prüfen"))
+        self.assertEqual((events[6]["start"], events[6]["end"], events[6]["title"]), ("21:00", "22:30", "Schnelles Abendessen & Hotel"))
+        self.assertIn("Thrift", events[3]["title"])
+        self.assertIn("Uniqlo", events[4]["title"])
+        self.assertIn("optionale Kleidungseinkäufe", self.data["budget"]["excluded"])
+        for current, following in zip(events, events[1:]):
+            self.assertLessEqual(current["end"], following["start"])
+
 
 class StaticSiteContractTests(unittest.TestCase):
     def test_site_shell_has_accessible_map_and_schedule(self):
