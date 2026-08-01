@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-01T08:49:08+00:00",
+  "updatedAt": "2026-08-01T13:43:18+00:00",
   "trip": {
     "title": "Madrid mit totaler Sonnenfinsternis",
     "subtitle": "Günstig, entspannt und mit viel freier Zeit",
@@ -18,16 +18,17 @@
   },
   "budget": {
     "currency": "EUR",
-    "estimatedPerPerson": 143,
-    "rangePerPerson": "125–165 €",
+    "estimatedPerPerson": 189,
+    "rangePerPerson": "165–220 €",
     "items": [
-      { "label": "Essen & Picknicks", "amount": 90, "note": "ca. 15 € pro Tag mit Supermarkt, Menú del día und günstigen Abendessen" },
+      { "label": "Essen & Picknicks", "amount": 97, "note": "mit Supermarkt, Menú del día, günstigen Abendessen und begrenztem Mercado-Tasting" },
       { "label": "Nahverkehr & Flughafen", "amount": 38, "note": "Schätzwert; Mehrfahrten-/Cercanías-Tarife vor Kauf vergleichen" },
       { "label": "ISO-zertifizierte Finsternisbrille", "amount": 3, "note": "vorab kaufen, nicht improvisieren" },
+      { "label": "Mini-Flash-Tattoo", "amount": 39, "note": "SINKPLY-Flash-Sheet ab 39 €; Motiv, Termin und Endpreis vorab bestätigen" },
       { "label": "Puffer", "amount": 12, "note": "Wasser, Schließfach oder spontane Kleinigkeit" }
     ],
-    "excluded": ["Unterkunft", "Flüge", "optionale Kleidungseinkäufe", "kostenpflichtige Sonderausstellungen", "Taxi oder Mietwagen zur Natur-Alternative Sigüenza/Pelegrina"],
-    "priceNote": "Planungswerte, geprüft am 28.07.2026. Öffnungszeiten, Fahrpläne und Preise vor Ort erneut bestätigen."
+    "excluded": ["Unterkunft", "Flüge", "optionale Kleidungseinkäufe", "optionale Club-/Mitgliedskosten", "kostenpflichtige Sonderausstellungen", "Taxi oder Mietwagen zur Natur-Alternative Sigüenza/Pelegrina"],
+    "priceNote": "Planungswerte, geprüft am 01.08.2026. Öffnungszeiten, Fahrpläne und Preise vor Ort erneut bestätigen."
   },
   "eclipse": {
     "primary": "Parque Fuente de la Niña, Guadalajara",
@@ -52,7 +53,9 @@
     { "label": "IGN – offizieller Eclipse-Visualisierer", "url": "https://visualizadores.ign.es/eclipses/2026" },
     { "label": "IGN – Informationen zur Sonnenfinsternis 2026", "url": "https://eclipses.ign.es/eclipse-total-sol-de-12-de-agosto-2026.html" },
     { "label": "Renfe Cercanías Madrid – Fahrpläne", "url": "https://www.renfe.com/es/en/suburban/suburban-madrid/timetables" },
-    { "label": "Museo del Prado – Besuchsinformation", "url": "https://www.museodelprado.es/en/visit-the-museum" },
+    { "label": "Mercado de San Miguel – offizielle Seite", "url": "https://mercadodesanmiguel.es/" },
+    { "label": "SINKPLY – Mini-Flash-Tattoos ab 39 €", "url": "https://www.sinkply.com/en/mini-tattoos-flash-madrid" },
+    { "label": "BOE – Gesetz zum Konsum im öffentlichen Raum", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442" },
     { "label": "Museo Reina Sofía – Besuchsinformation", "url": "https://www.museoreinasofia.es/visita" }
   ],
   "days": [
@@ -65,8 +68,8 @@
         { "id": "flight-arrival", "start": "09:15", "end": "10:00", "title": "Landung & Gepäck", "place": "Flughafen Madrid-Barajas", "note": "Terminal prüfen. Nach der Gepäckausgabe Richtung T4/Cercanías; bei T1–T3 den kostenlosen Terminalbus einplanen.", "cost": 0, "lat": 40.495227, "lon": -3.573373, "type": "anchor", "durationMinutes": 45, "modeToNext": "transit" },
         { "id": "airport-transfer", "start": "10:00", "end": "11:45", "title": "Günstig nach Villaverde", "place": "Barajas → Atocha → San Cristóbal Industrial", "note": "Cercanías über Atocha ist die günstige Hauptidee; Verbindung nach Landung live prüfen. Danach etwa 10–15 Minuten zu Fuß.", "cost": 4, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 105, "modeToNext": "walk" },
         { "id": "hotel-arrival", "start": "11:45", "end": "12:30", "title": "Gepäck abstellen / Check-in klären", "place": "Calle Laguna del Marquesado 11", "note": "Falls das Zimmer noch nicht bereit ist: nur Gepäck abgeben und leicht starten.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 45, "modeToNext": "walk" },
-        { "id": "arrival-lunch", "start": "12:30", "end": "13:30", "title": "Einfaches Mittagessen", "place": "Villaverde", "note": "Bäckerei, Supermarkt oder günstiges Tagesmenü nahe der Unterkunft; kein langer Innenstadtweg.", "cost": 8, "lat": 40.341517, "lon": -3.711587, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
-        { "id": "arrival-free", "start": "13:30", "end": "16:30", "title": "Freie Zeit & Siesta", "place": "Unterkunft", "note": "Duschen, ausruhen, spontan einkaufen. Dieser Block schützt den ersten Tag vor Verspätungen.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "free", "durationMinutes": 180, "modeToNext": "transit" },
+        { "id": "arrival-short-break", "start": "12:30", "end": "13:15", "title": "Kurze Pause & leichtes Mittagessen", "place": "Unterkunft / Villaverde", "note": "Duschen, kurz durchatmen und etwas Einfaches aus Bäckerei oder Supermarkt essen. Die Pause bleibt bewusst kleiner als vorher.", "cost": 8, "lat": 40.333758, "lon": -3.703949, "type": "food", "durationMinutes": 45, "modeToNext": "transit" },
+        { "id": "arrival-private-club-window", "start": "13:15", "end": "16:30", "title": "Fahrt & privater Clubbesuch – nur nach legaler Bestätigung", "place": "Madrid Zentrum – Adresse erst nach bestätigter Mitgliedschaft", "note": "Die ersten etwa 45 Minuten sind für die Fahrt ins Zentrum vorgesehen. Kein konkreter Club wird als touristisch zugänglich versprochen: Cannabis-Clubs sind private Mitgliedervereine. Nur hingehen, wenn der Verein Mitgliedschaft und rechtmäßigen Zugang direkt schriftlich bestätigt; keine Straßenwerbung, kein öffentlicher Konsum und keinen Ausweis als Pfand abgeben. Der Kartenpunkt markiert nur den ungefähren Zentrumsbereich, keine Clubadresse. Wenn das nicht vorab geklärt ist, diesen Block als Café- oder Siestazeit nutzen. Kein Alkohol und danach nicht fahren.", "cost": 0, "lat": 40.414838, "lon": -3.700248, "type": "activity", "durationMinutes": 195, "modeToNext": "walk", "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442" },
         { "id": "old-town-first-walk", "start": "17:15", "end": "19:15", "title": "Sol, Plaza Mayor & Altstadt", "place": "Puerta del Sol", "note": "Kostenloser Orientierungsspaziergang. Mercado San Miguel nur anschauen; Essen dort ist meist teurer.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
         { "id": "arrival-dinner", "start": "19:15", "end": "20:15", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
         { "id": "arrival-return", "start": "20:15", "end": "21:15", "title": "Früh zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
@@ -75,30 +78,31 @@
     {
       "date": "2026-08-10",
       "label": "Mo, 10. August",
-      "theme": "Retiro & Prado zum Nulltarif",
+      "theme": "Retiro & Mercado de San Miguel",
       "color": "#2f6f67",
       "events": [
         { "id": "day2-commute", "start": "09:15", "end": "10:00", "title": "C3 nach Atocha", "place": "Atocha", "note": "10–15 Minuten Fußweg zur Station plus Bahn-Puffer.", "cost": 2, "lat": 40.406975, "lon": -3.688601, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
         { "id": "retiro-morning", "start": "10:00", "end": "12:15", "title": "Retiro im kühleren Vormittag", "place": "Parque del Retiro", "note": "Palacio de Cristal von außen, See und schattige Wege; kostenlos, Wasser auffüllen.", "cost": 0, "lat": 40.414946, "lon": -3.683285, "type": "activity", "durationMinutes": 135, "modeToNext": "walk" },
-        { "id": "day2-lunch", "start": "12:30", "end": "13:30", "title": "Menú del día", "place": "Barrio de las Letras", "note": "In Nebenstraßen nach einem ausgeschriebenen Tagesmenü suchen; Ziel 11–14 €.", "cost": 13, "lat": 40.415269, "lon": -3.700892, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
-        { "id": "day2-free", "start": "13:30", "end": "17:30", "title": "Freier Nachmittag", "place": "Barrio de las Letras", "note": "Siesta, Cafépause oder spontan CaixaForum/Atocha. Keine Reservierung nötig.", "cost": 0, "lat": 40.415269, "lon": -3.700892, "type": "free", "durationMinutes": 240, "modeToNext": "walk" },
-        { "id": "prado-free", "start": "18:00", "end": "20:00", "title": "Prado – kostenloses Zeitfenster", "place": "Museo del Prado", "note": "Früh anstellen und aktuelle Gratiszeiten vorher prüfen; Fokus auf wenige Säle statt Vollprogramm.", "cost": 0, "lat": 40.413793, "lon": -3.692041, "type": "activity", "durationMinutes": 120, "modeToNext": "walk", "source": "https://www.museodelprado.es/en/visit-the-museum" },
-        { "id": "day2-dinner", "start": "20:15", "end": "21:15", "title": "Günstiges Abendessen", "place": "Lavapiés", "note": "Empanada, indisches Tagesgericht oder Supermarkt-Picknick; Ziel 8–12 €.", "cost": 10, "lat": 40.408454, "lon": -3.700661, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
-        { "id": "day2-return", "start": "21:15", "end": "22:00", "title": "Rückfahrt nach Villaverde", "place": "Unterkunft", "note": "Atocha → San Cristóbal Industrial, anschließend zu Fuß.", "cost": 2, "lat": 40.333758, "lon": -3.703949, "type": "transit", "durationMinutes": 45 }
+        { "id": "day2-light-lunch", "start": "12:30", "end": "13:15", "title": "Leichtes, günstiges Mittagessen", "place": "Barrio de las Letras", "note": "Bocadillo, Salat oder kleines Menú bis etwa 8 €. Bewusst leicht halten, weil der Mercado am Abend die Hauptmahlzeit wird.", "cost": 8, "lat": 40.415269, "lon": -3.700892, "type": "food", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "day2-free", "start": "13:15", "end": "18:00", "title": "Freier Nachmittag & Weg zum Mercado", "place": "Barrio de las Letras → Plaza Mayor", "note": "Siesta, Cafépause oder spontan CaixaForum. Spätestens gegen 17:20 gemütlich losgehen; der Fußweg vom Retiro-Umfeld zum Mercado dauert ungefähr 35 Minuten.", "cost": 0, "lat": 40.415269, "lon": -3.700892, "type": "free", "durationMinutes": 285, "modeToNext": "walk" },
+        { "id": "mercado-san-miguel", "start": "18:00", "end": "19:30", "title": "Mercado de San Miguel als Tapas-Abendessen", "place": "Mercado de San Miguel", "note": "Der Mercado ist heute die Hauptmahlzeit: erst alle Stände ansehen, dann 2–3 kleine Portionen teilen und ein festes Limit von etwa 18 € pro Person setzen. Montags laut offizieller Seite 10:00–24:00; kurz vorher erneut prüfen.", "cost": 18, "lat": 40.4153741, "lon": -3.7090151, "type": "food", "durationMinutes": 90, "modeToNext": "walk", "source": "https://mercadodesanmiguel.es/" },
+        { "id": "day2-evening-walk", "start": "19:30", "end": "20:30", "title": "Abendspaziergang & optionaler Snack", "place": "Plaza Mayor → Puerta del Sol", "note": "Keine zweite volle Mahlzeit einplanen. Nur falls noch Hunger da ist: Wasser, Obst oder Backware bis etwa 4 € außerhalb des Mercados.", "cost": 4, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "day2-return", "start": "20:30", "end": "21:15", "title": "Rückfahrt nach Villaverde", "place": "Unterkunft", "note": "Sol oder Atocha → San Cristóbal Industrial, anschließend zu Fuß.", "cost": 2, "lat": 40.333758, "lon": -3.703949, "type": "transit", "durationMinutes": 45 }
       ]
     },
     {
       "date": "2026-08-11",
       "label": "Di, 11. August",
-      "theme": "Madrid klassisch, aber locker",
+      "theme": "Altstadt & kleines Souvenir-Tattoo",
       "color": "#7f5b18",
       "events": [
         { "id": "day3-commute", "start": "09:30", "end": "10:15", "title": "In die Altstadt", "place": "Puerta del Sol", "note": "C3 bis Sol oder Atocha und weiter zu Fuß – live die einfachste Verbindung wählen.", "cost": 2, "lat": 40.416863, "lon": -3.703876, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
         { "id": "austrias-walk", "start": "10:15", "end": "12:15", "title": "Madrid de los Austrias", "place": "Plaza Mayor", "note": "Plaza Mayor, Almudena und Königspalast von außen. Schattenpausen bewusst nutzen.", "cost": 0, "lat": 40.419455, "lon": -3.704468, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
-        { "id": "day3-lunch", "start": "12:15", "end": "13:15", "title": "Mittagsangebot statt Touristencafé", "place": "La Latina", "note": "2–3 Straßen von der Plaza Mayor weggehen; Preislimit vorher setzen.", "cost": 12, "lat": 40.4112, "lon": -3.708, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
-        { "id": "day3-free", "start": "13:15", "end": "17:15", "title": "Vier Stunden frei", "place": "Madrid Zentrum", "note": "Zurück ins Hotel, bummeln oder komplett pausieren. Der Abend bleibt trotzdem entspannt.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "free", "durationMinutes": 240, "modeToNext": "transit" },
-        { "id": "casa-campo", "start": "17:30", "end": "19:30", "title": "Casa de Campo & See", "place": "Lago de la Casa de Campo", "note": "Naturpause in Madrid; kostenlos. Bei großer Hitze kürzen und mehr Wasser mitnehmen.", "cost": 0, "lat": 40.4188, "lon": -3.732686, "type": "activity", "durationMinutes": 120, "modeToNext": "transit" },
-        { "id": "day3-dinner", "start": "20:00", "end": "21:00", "title": "Abendessen nahe Atocha", "place": "Lavapiés", "note": "Früh essen, damit die Vorbereitung auf den Finsternistag ruhig bleibt.", "cost": 10, "lat": 40.408454, "lon": -3.700661, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "day3-lunch", "start": "12:15", "end": "13:15", "title": "Kräftiges Mittagessen vor dem Tattoo", "place": "La Latina", "note": "Ausgewogen essen und Wasser trinken; 2–3 Straßen von der Plaza Mayor weggehen. Kein Alkohol vor dem Tattoo, Ziel etwa 12 €.", "cost": 12, "lat": 40.4112, "lon": -3.708, "type": "food", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "day3-free", "start": "13:15", "end": "16:30", "title": "Freizeit & Tattoo-Vorbereitung", "place": "Madrid Zentrum", "note": "Bummeln oder pausieren, Termin und Motiv bei SINKPLY bestätigen und gegen 16:20 Richtung Retiro fahren. Ausweis, Wasser und lockere Kleidung mitnehmen.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "free", "durationMinutes": 195, "modeToNext": "transit" },
+        { "id": "sinkply-flash-tattoo", "start": "17:00", "end": "19:00", "title": "Kleines Madrid-Flash-Tattoo", "place": "SINKPLY, Calle O’Donnell 6", "note": "Mini-Flash-Designs laut offizieller Seite ab 39 €. Walk-ins sind möglich, aber nicht garantiert: vorher reservieren und Motiv, Größe sowie Endpreis bestätigen. Nur hygienisch versiegeltes Einwegmaterial akzeptieren; Aftercare genau befolgen, keinen Alkohol und die frische Stelle am Finsternistag mit lockerer Kleidung vor Sonne schützen.", "cost": 39, "lat": 40.42171, "lon": -3.67941, "type": "activity", "durationMinutes": 120, "modeToNext": "transit", "source": "https://www.sinkply.com/en/mini-tattoos-flash-madrid" },
+        { "id": "day3-return-after-tattoo", "start": "19:00", "end": "19:45", "title": "Direkt zurück nach Villaverde", "place": "Retiro → Atocha → San Cristóbal Industrial", "note": "Zur nächsten passenden Verbindung Richtung Atocha und weiter mit C3. Frisches Tattoo nicht unnötig reiben oder der Sonne aussetzen.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 45, "modeToNext": "walk" },
+        { "id": "day3-dinner", "start": "19:45", "end": "20:30", "title": "Leichtes Abendessen nahe dem Hotel", "place": "Villaverde / nahe Unterkunft", "note": "Bocadillo, Reisgericht oder Supermarktessen; Wasser trinken und Alkohol auslassen. So bleibt noch Ruhe vor dem Finsternis-Check.", "cost": 10, "lat": 40.341517, "lon": -3.711587, "type": "food", "durationMinutes": 45, "modeToNext": "walk" },
         { "id": "eclipse-prep", "start": "21:00", "end": "22:00", "title": "Finsternis-Check im Hotel", "place": "Unterkunft", "note": "Brillen, Wasser, Powerbank, Picknick, Offline-Karte und Renfe-Verbindungen prüfen. Wetterentscheidung erst am nächsten Tag finalisieren.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 60 }
       ]
     },

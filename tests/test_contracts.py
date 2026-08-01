@@ -28,6 +28,8 @@ class ItineraryContractTests(unittest.TestCase):
                 if event.get("map", True):
                     self.assertIsInstance(event["lat"], (int, float))
                     self.assertIsInstance(event["lon"], (int, float))
+            for current, following in zip(day["events"], day["events"][1:]):
+                self.assertLessEqual(current["end"], following["start"], f'{day["date"]}: {current["id"]} überschneidet {following["id"]}')
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_eclipse_anchor_is_total_and_uses_official_times(self):
@@ -71,6 +73,61 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertIn("optionale Kleidungseinkäufe", self.data["budget"]["excluded"])
         for current, following in zip(events, events[1:]):
             self.assertLessEqual(current["end"], following["start"])
+
+    def test_sunday_replaces_only_points_four_and_five_with_guarded_private_club_window(self):
+        sunday = next(day for day in self.data["days"] if day["date"] == "2026-08-09")
+        events = sunday["events"]
+        self.assertEqual(
+            [event["id"] for event in events],
+            [
+                "flight-arrival",
+                "airport-transfer",
+                "hotel-arrival",
+                "arrival-short-break",
+                "arrival-private-club-window",
+                "old-town-first-walk",
+                "arrival-dinner",
+                "arrival-return",
+            ],
+        )
+        self.assertIn("kurze pause", events[3]["title"].lower())
+        self.assertIn("privater clubbesuch", events[4]["title"].lower())
+        self.assertIn("Mitgliedschaft", events[4]["note"])
+        self.assertIn("keine Clubadresse", events[4]["note"])
+        self.assertNotIn("touristenfreundlich", events[4]["note"].lower())
+
+    def test_monday_replaces_prado_with_mercado_and_uses_it_as_main_evening_meal(self):
+        monday = next(day for day in self.data["days"] if day["date"] == "2026-08-10")
+        events = monday["events"]
+        self.assertNotIn("prado-free", [event["id"] for event in events])
+        self.assertFalse(any("Prado" in event["title"] for event in events))
+        market = next(event for event in events if event["id"] == "mercado-san-miguel")
+        self.assertEqual((market["start"], market["end"]), ("18:00", "19:30"))
+        self.assertEqual(market["type"], "food")
+        self.assertEqual(market["source"], "https://mercadodesanmiguel.es/")
+        self.assertIn("Hauptmahlzeit", market["note"])
+
+    def test_tuesday_replaces_casa_de_campo_with_budget_flash_tattoo_and_aftercare_route(self):
+        tuesday = next(day for day in self.data["days"] if day["date"] == "2026-08-11")
+        events = tuesday["events"]
+        self.assertNotIn("casa-campo", [event["id"] for event in events])
+        tattoo = next(event for event in events if event["id"] == "sinkply-flash-tattoo")
+        self.assertEqual((tattoo["start"], tattoo["end"]), ("17:00", "19:00"))
+        self.assertEqual(tattoo["cost"], 39)
+        self.assertEqual(tattoo["source"], "https://www.sinkply.com/en/mini-tattoos-flash-madrid")
+        self.assertIn("vorher reservieren", tattoo["note"].lower())
+        dinner = next(event for event in events if event["id"] == "day3-dinner")
+        self.assertEqual(dinner["place"], "Villaverde / nahe Unterkunft")
+        self.assertLessEqual(dinner["end"], next(event for event in events if event["id"] == "eclipse-prep")["start"])
+        for current, following in zip(events, events[1:]):
+            self.assertLessEqual(current["end"], following["start"])
+
+    def test_budget_includes_flash_tattoo_and_item_sum_matches_estimate(self):
+        budget = self.data["budget"]
+        tattoo_item = next(item for item in budget["items"] if item["label"] == "Mini-Flash-Tattoo")
+        self.assertEqual(tattoo_item["amount"], 39)
+        self.assertEqual(sum(item["amount"] for item in budget["items"]), budget["estimatedPerPerson"])
+        self.assertIn("optionale Club-/Mitgliedskosten", budget["excluded"])
 
 
 class StaticSiteContractTests(unittest.TestCase):
