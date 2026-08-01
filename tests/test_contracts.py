@@ -74,7 +74,7 @@ class ItineraryContractTests(unittest.TestCase):
         for current, following in zip(events, events[1:]):
             self.assertLessEqual(current["end"], following["start"])
 
-    def test_sunday_replaces_only_points_four_and_five_with_guarded_private_club_window(self):
+    def test_sunday_point_five_is_unrestricted_free_time(self):
         sunday = next(day for day in self.data["days"] if day["date"] == "2026-08-09")
         events = sunday["events"]
         self.assertEqual(
@@ -84,17 +84,18 @@ class ItineraryContractTests(unittest.TestCase):
                 "airport-transfer",
                 "hotel-arrival",
                 "arrival-short-break",
-                "arrival-private-club-window",
+                "arrival-free-afternoon",
                 "old-town-first-walk",
                 "arrival-dinner",
                 "arrival-return",
             ],
         )
         self.assertIn("kurze pause", events[3]["title"].lower())
-        self.assertIn("privater clubbesuch", events[4]["title"].lower())
-        self.assertIn("Mitgliedschaft", events[4]["note"])
-        self.assertIn("keine Clubadresse", events[4]["note"])
-        self.assertNotIn("touristenfreundlich", events[4]["note"].lower())
+        self.assertEqual(events[4]["title"], "Freie Zeit")
+        self.assertEqual(events[4]["type"], "free")
+        self.assertEqual((events[4]["start"], events[4]["end"]), ("13:15", "16:30"))
+        self.assertFalse(any("club" in event["id"].lower() + event["title"].lower() + event["note"].lower() for event in events))
+        self.assertFalse(any("BOE-A-2015-3442" in source["url"] for source in self.data["sources"]))
 
     def test_monday_replaces_prado_with_mercado_and_uses_it_as_main_evening_meal(self):
         monday = next(day for day in self.data["days"] if day["date"] == "2026-08-10")
@@ -127,7 +128,7 @@ class ItineraryContractTests(unittest.TestCase):
         tattoo_item = next(item for item in budget["items"] if item["label"] == "Mini-Flash-Tattoo")
         self.assertEqual(tattoo_item["amount"], 39)
         self.assertEqual(sum(item["amount"] for item in budget["items"]), budget["estimatedPerPerson"])
-        self.assertIn("optionale Club-/Mitgliedskosten", budget["excluded"])
+        self.assertNotIn("optionale Club-/Mitgliedskosten", budget["excluded"])
 
 
 class StaticSiteContractTests(unittest.TestCase):

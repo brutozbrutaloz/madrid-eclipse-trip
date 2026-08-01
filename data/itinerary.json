@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-01T13:43:18+00:00",
+  "updatedAt": "2026-08-01T14:05:13+00:00",
   "trip": {
     "title": "Madrid mit totaler Sonnenfinsternis",
     "subtitle": "Günstig, entspannt und mit viel freier Zeit",
@@ -27,7 +27,7 @@
       { "label": "Mini-Flash-Tattoo", "amount": 39, "note": "SINKPLY-Flash-Sheet ab 39 €; Motiv, Termin und Endpreis vorab bestätigen" },
       { "label": "Puffer", "amount": 12, "note": "Wasser, Schließfach oder spontane Kleinigkeit" }
     ],
-    "excluded": ["Unterkunft", "Flüge", "optionale Kleidungseinkäufe", "optionale Club-/Mitgliedskosten", "kostenpflichtige Sonderausstellungen", "Taxi oder Mietwagen zur Natur-Alternative Sigüenza/Pelegrina"],
+    "excluded": ["Unterkunft", "Flüge", "optionale Kleidungseinkäufe", "kostenpflichtige Sonderausstellungen", "Taxi oder Mietwagen zur Natur-Alternative Sigüenza/Pelegrina"],
     "priceNote": "Planungswerte, geprüft am 01.08.2026. Öffnungszeiten, Fahrpläne und Preise vor Ort erneut bestätigen."
   },
   "eclipse": {
@@ -55,7 +55,6 @@
     { "label": "Renfe Cercanías Madrid – Fahrpläne", "url": "https://www.renfe.com/es/en/suburban/suburban-madrid/timetables" },
     { "label": "Mercado de San Miguel – offizielle Seite", "url": "https://mercadodesanmiguel.es/" },
     { "label": "SINKPLY – Mini-Flash-Tattoos ab 39 €", "url": "https://www.sinkply.com/en/mini-tattoos-flash-madrid" },
-    { "label": "BOE – Gesetz zum Konsum im öffentlichen Raum", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442" },
     { "label": "Museo Reina Sofía – Besuchsinformation", "url": "https://www.museoreinasofia.es/visita" }
   ],
   "days": [
@@ -69,7 +68,7 @@
         { "id": "airport-transfer", "start": "10:00", "end": "11:45", "title": "Günstig nach Villaverde", "place": "Barajas → Atocha → San Cristóbal Industrial", "note": "Cercanías über Atocha ist die günstige Hauptidee; Verbindung nach Landung live prüfen. Danach etwa 10–15 Minuten zu Fuß.", "cost": 4, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 105, "modeToNext": "walk" },
         { "id": "hotel-arrival", "start": "11:45", "end": "12:30", "title": "Gepäck abstellen / Check-in klären", "place": "Calle Laguna del Marquesado 11", "note": "Falls das Zimmer noch nicht bereit ist: nur Gepäck abgeben und leicht starten.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "anchor", "durationMinutes": 45, "modeToNext": "walk" },
         { "id": "arrival-short-break", "start": "12:30", "end": "13:15", "title": "Kurze Pause & leichtes Mittagessen", "place": "Unterkunft / Villaverde", "note": "Duschen, kurz durchatmen und etwas Einfaches aus Bäckerei oder Supermarkt essen. Die Pause bleibt bewusst kleiner als vorher.", "cost": 8, "lat": 40.333758, "lon": -3.703949, "type": "food", "durationMinutes": 45, "modeToNext": "transit" },
-        { "id": "arrival-private-club-window", "start": "13:15", "end": "16:30", "title": "Fahrt & privater Clubbesuch – nur nach legaler Bestätigung", "place": "Madrid Zentrum – Adresse erst nach bestätigter Mitgliedschaft", "note": "Die ersten etwa 45 Minuten sind für die Fahrt ins Zentrum vorgesehen. Kein konkreter Club wird als touristisch zugänglich versprochen: Cannabis-Clubs sind private Mitgliedervereine. Nur hingehen, wenn der Verein Mitgliedschaft und rechtmäßigen Zugang direkt schriftlich bestätigt; keine Straßenwerbung, kein öffentlicher Konsum und keinen Ausweis als Pfand abgeben. Der Kartenpunkt markiert nur den ungefähren Zentrumsbereich, keine Clubadresse. Wenn das nicht vorab geklärt ist, diesen Block als Café- oder Siestazeit nutzen. Kein Alkohol und danach nicht fahren.", "cost": 0, "lat": 40.414838, "lon": -3.700248, "type": "activity", "durationMinutes": 195, "modeToNext": "walk", "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-3442" },
+        { "id": "arrival-free-afternoon", "start": "13:15", "end": "16:30", "title": "Freie Zeit", "place": "Unterkunft / frei wählbar", "note": "Ausschlafen, duschen, Kaffee trinken, spontan etwas Kleines unternehmen oder einfach nichts tun. Ab 16:30 bleiben 45 Minuten für den Weg nach Sol bis Punkt 6.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "free", "durationMinutes": 195, "modeToNext": "transit" },
         { "id": "old-town-first-walk", "start": "17:15", "end": "19:15", "title": "Sol, Plaza Mayor & Altstadt", "place": "Puerta del Sol", "note": "Kostenloser Orientierungsspaziergang. Mercado San Miguel nur anschauen; Essen dort ist meist teurer.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
         { "id": "arrival-dinner", "start": "19:15", "end": "20:15", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
         { "id": "arrival-return", "start": "20:15", "end": "21:15", "title": "Früh zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
