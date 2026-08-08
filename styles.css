@@ -89,8 +89,21 @@ h1 em { color: var(--sun-soft); font-style: normal; }
 .event-note { color: var(--muted); font-size: 12px; line-height: 1.45; }
 .event-meta { margin-top: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
 
-.budget, .sources { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--ink); }
-.budget h2, .sources h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 27px; }
+.transport-guide, .budget, .sources { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--ink); }
+.transport-guide h2, .budget h2, .sources h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 27px; }
+.transport-guide > p, .transport-guide li { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.transport-guide > ul { margin: 16px 0; padding-left: 18px; }
+.transport-guide > small { display: block; color: var(--muted); line-height: 1.45; }
+.transport-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0; }
+.transport-total strong { font-family: var(--serif); font-size: 37px; }
+.transport-total span { color: var(--muted); font-size: 12px; text-align: right; }
+.transport-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.transport-breakdown p { margin: 0; padding: 12px; background: rgba(255,255,255,.45); border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.transport-breakdown strong { color: var(--ink); }
+.ticket-comparison { display: grid; gap: 8px; margin: 16px 0; }
+.ticket-comparison article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.ticket-comparison b { color: var(--sun); }
+.ticket-comparison small { grid-column: 1 / -1; color: var(--muted); line-height: 1.4; }
 .budget-total { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0; }
 .budget-total strong { font-family: var(--serif); font-size: 37px; }
 .budget-total span { color: var(--muted); font-size: 12px; }
@@ -138,6 +151,9 @@ h1 em { color: var(--sun-soft); font-style: normal; }
   .eclipse-brief, .eclipse-brief h2, .totality-time { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
   .event-row { grid-template-columns: 70px 14px minmax(0, 1fr); gap: 7px; }
   .event-note { font-size: 11px; }
+  .transport-breakdown { grid-template-columns: 1fr; }
+  .transport-total { align-items: flex-start; flex-direction: column; }
+  .transport-total span { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

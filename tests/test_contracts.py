@@ -50,6 +50,19 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertGreater(self.data["budget"]["estimatedPerPerson"], 0)
         self.assertIn("Unterkunft", self.data["budget"]["excluded"])
 
+    def test_transport_recommendation_matches_the_planned_paid_journeys(self):
+        transport = self.data["transport"]
+        breakdown = {item["mode"]: item["journeys"] for item in transport["breakdown"]}
+        self.assertEqual(transport["plannedPaidJourneysPerPerson"], 21)
+        self.assertEqual(breakdown, {"Cercanías": 15, "Metro / EMT": 6})
+        self.assertEqual(sum(breakdown.values()), transport["plannedPaidJourneysPerPerson"])
+        self.assertEqual(transport["freeAirportShuttleJourneys"], 2)
+        self.assertEqual(transport["possibleExtraGuadalajaraBusJourneys"], 2)
+        self.assertIn("Cronos", transport["recommendation"]["title"])
+        self.assertIn("10-Fahrten", transport["recommendation"]["title"])
+        self.assertAlmostEqual(transport["recommendation"]["estimatedPerPerson"], 32.38)
+        self.assertTrue(any("nicht in der Cercanías" in rule for rule in transport["rules"]))
+
     def test_thursday_keeps_requested_anchors_and_uses_southbound_shopping_route(self):
         thursday = next(day for day in self.data["days"] if day["date"] == "2026-08-13")
         events = thursday["events"]
@@ -74,26 +87,36 @@ class ItineraryContractTests(unittest.TestCase):
         for current, following in zip(events, events[1:]):
             self.assertLessEqual(current["end"], following["start"])
 
-    def test_sunday_point_five_is_unrestricted_free_time(self):
+    def test_sunday_uses_t1_atocha_luggage_storage_and_checks_in_at_three(self):
         sunday = next(day for day in self.data["days"] if day["date"] == "2026-08-09")
         events = sunday["events"]
         self.assertEqual(
             [event["id"] for event in events],
             [
                 "flight-arrival",
-                "airport-transfer",
-                "hotel-arrival",
+                "airport-to-atocha",
+                "atocha-luggage-drop",
                 "arrival-short-break",
                 "arrival-free-afternoon",
+                "luggage-pickup-hotel-transfer",
+                "hotel-checkin-rest",
                 "old-town-first-walk",
                 "arrival-dinner",
                 "arrival-return",
             ],
         )
+        self.assertIn("T1", events[0]["place"])
+        self.assertIn("T1", events[1]["title"])
+        self.assertIn("T4", events[1]["note"])
+        self.assertIn("C1/C10", events[1]["note"])
+        self.assertIn("Calle del General Lacy 4", events[2]["place"])
+        self.assertEqual(events[2]["source"], "https://www.stowyourbags.com/en/shop/madrid/luggage-storage-atocha-station/")
         self.assertIn("kurze pause", events[3]["title"].lower())
         self.assertEqual(events[4]["title"], "Freie Zeit")
         self.assertEqual(events[4]["type"], "free")
-        self.assertEqual((events[4]["start"], events[4]["end"]), ("13:15", "16:30"))
+        self.assertEqual((events[4]["start"], events[4]["end"]), ("12:15", "13:45"))
+        self.assertEqual((events[6]["start"], events[6]["title"]), ("15:00", "Check-in & Pause"))
+        self.assertFalse(any("Gepäck abstellen" in event["title"] for event in events))
         self.assertFalse(any("club" in event["id"].lower() + event["title"].lower() + event["note"].lower() for event in events))
         self.assertFalse(any("BOE-A-2015-3442" in source["url"] for source in self.data["sources"]))
 
@@ -134,17 +157,19 @@ class ItineraryContractTests(unittest.TestCase):
 class StaticSiteContractTests(unittest.TestCase):
     def test_site_shell_has_accessible_map_and_schedule(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for marker in ('id="map"', 'id="schedule"', 'data-day-filter', 'leaflet', 'aria-label="tagesfilter"'):
+        for marker in ('id="map"', 'id="schedule"', 'id="transport"', 'data-day-filter', 'leaflet', 'aria-label="tagesfilter"'):
             self.assertIn(marker, html.lower())
 
     def test_eclipse_brief_is_the_final_schedule_section(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         schedule_list = html.index('id="schedule-list"')
+        transport = html.index('id="transport"')
         budget = html.index('id="budget"')
         sources = html.index('id="sources"')
         eclipse = html.index('id="eclipse-brief"')
         schedule_end = html.index('</aside>')
-        self.assertLess(schedule_list, budget)
+        self.assertLess(schedule_list, transport)
+        self.assertLess(transport, budget)
         self.assertLess(budget, sources)
         self.assertLess(sources, eclipse)
         self.assertLess(eclipse, schedule_end)

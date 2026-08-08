@@ -12,6 +12,7 @@ const els = {
   title: document.querySelector('#schedule-title'),
   summary: document.querySelector('#schedule-summary'),
   eclipse: document.querySelector('#eclipse-brief'),
+  transport: document.querySelector('#transport'),
   budget: document.querySelector('#budget'),
   sources: document.querySelector('#sources'),
   template: document.querySelector('#event-template')
@@ -172,6 +173,20 @@ function renderBudget() {
     <small>Ausgenommen: ${escapeHtml(b.excluded.join(', '))}. ${escapeHtml(b.priceNote)}</small>`;
 }
 
+function renderTransport() {
+  const t = state.data.transport;
+  els.transport.innerHTML = `
+    <p class="eyebrow">ÖPNV-EMPFEHLUNG PRO PERSON</p>
+    <h2>${escapeHtml(t.recommendation.title)}</h2>
+    <div class="transport-total"><strong>${t.plannedPaidJourneysPerPerson}</strong><span>bezahlte Fahrten · ca. ${Number(t.recommendation.estimatedPerPerson).toLocaleString('de-DE', { minimumFractionDigits: 2 })} €</span></div>
+    <div class="transport-breakdown">${t.breakdown.map(item => `<p><strong>${item.journeys}× ${escapeHtml(item.mode)}</strong><br><small>${escapeHtml(item.note)}</small></p>`).join('')}</div>
+    <p>${escapeHtml(t.recommendation.calculation)}</p>
+    <p><strong>Zu zweit:</strong> ${escapeHtml(t.recommendation.groupNote)}</p>
+    <div class="ticket-comparison">${t.comparisons.map(item => `<article><strong>${escapeHtml(item.title)}</strong><b>${escapeHtml(item.price)}</b><small>${escapeHtml(item.note)}</small></article>`).join('')}</div>
+    <ul>${t.rules.map(rule => `<li>${escapeHtml(rule)}</li>`).join('')}</ul>
+    <small>${t.freeAirportShuttleJourneys} kostenlose Terminalbus-Fahrten sind nicht in den ${t.plannedPaidJourneysPerPerson} bezahlten Fahrten enthalten. Optional kommen bis zu ${t.possibleExtraGuadalajaraBusJourneys} Stadtbusfahrten in Guadalajara hinzu.</small>`;
+}
+
 function renderSources() {
   els.sources.innerHTML = `<h2>Prüfen & live öffnen</h2><ul>${state.data.sources.map(source => `<li><a href="${source.url}" target="_blank" rel="noreferrer">${escapeHtml(source.label)} ↗</a></li>`).join('')}</ul>`;
 }
@@ -193,6 +208,7 @@ async function start() {
     if (state.selected !== 'all' && !state.data.days.some(day => day.date === state.selected)) state.selected = 'all';
     initMap();
     buildMapLayers();
+    renderTransport();
     renderBudget();
     renderSources();
     selectDay(state.selected);
