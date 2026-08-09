@@ -25,7 +25,6 @@ const els = {
   summary: document.querySelector('#schedule-summary'),
   eclipse: document.querySelector('#eclipse-brief'),
   transport: document.querySelector('#transport'),
-  budget: document.querySelector('#budget'),
   sources: document.querySelector('#sources'),
   template: document.querySelector('#event-template')
 };
@@ -186,16 +185,6 @@ function focusEvent(event) {
   }
 }
 
-function renderBudget() {
-  const b = state.data.budget;
-  els.budget.innerHTML = `
-    <p class="eyebrow">KOSTENRAHMEN PRO PERSON</p>
-    <h2>Günstig, nicht knapp geplant.</h2>
-    <div class="budget-total"><strong>${escapeHtml(b.rangePerPerson)}</strong><span>ohne Hotel & Flüge</span></div>
-    <ul>${b.items.map(item => `<li><span><strong>${escapeHtml(item.label)}</strong><br><small>${escapeHtml(item.note)}</small></span><b>${item.amount} €</b></li>`).join('')}</ul>
-    <small>Ausgenommen: ${escapeHtml(b.excluded.join(', '))}. ${escapeHtml(b.priceNote)}</small>`;
-}
-
 function renderTransport() {
   const t = state.data.transport;
   els.transport.innerHTML = `
@@ -232,7 +221,6 @@ async function start() {
     initMap();
     buildMapLayers();
     renderTransport();
-    renderBudget();
     renderSources();
     selectDay(state.selected);
     document.querySelector('.day-nav').addEventListener('click', event => {

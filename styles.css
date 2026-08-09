@@ -93,8 +93,8 @@ h1 em { color: var(--sun-soft); font-style: normal; }
 .event-note { color: var(--muted); font-size: 12px; line-height: 1.45; }
 .event-meta { margin-top: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
 
-.transport-guide, .budget, .sources { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--ink); }
-.transport-guide h2, .budget h2, .sources h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 27px; }
+.transport-guide, .sources { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--ink); }
+.transport-guide h2, .sources h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 27px; }
 .transport-guide > p, .transport-guide li { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .transport-guide > ul { margin: 16px 0; padding-left: 18px; }
 .transport-guide > small { display: block; color: var(--muted); line-height: 1.45; }
@@ -108,12 +108,7 @@ h1 em { color: var(--sun-soft); font-style: normal; }
 .ticket-comparison article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
 .ticket-comparison b { color: var(--sun); }
 .ticket-comparison small { grid-column: 1 / -1; color: var(--muted); line-height: 1.4; }
-.budget-total { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0; }
-.budget-total strong { font-family: var(--serif); font-size: 37px; }
-.budget-total span { color: var(--muted); font-size: 12px; }
-.budget ul, .sources ul { list-style: none; margin: 0; padding: 0; }
-.budget li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
-.budget small { display: block; margin-top: 11px; color: var(--muted); line-height: 1.45; }
+.sources ul { list-style: none; margin: 0; padding: 0; }
 .sources li { margin: 8px 0; }
 .sources a { color: var(--ink); font-size: 12px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sources a:hover { color: var(--sun); }

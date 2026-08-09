@@ -175,17 +175,22 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertIn("checkbox.checked", app)
         self.assertIn("localStorage.setItem", app)
 
+    def test_final_budget_listing_is_not_rendered(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn('id="budget"', html)
+        self.assertNotIn("renderBudget", app)
+        self.assertNotIn("KOSTENRAHMEN PRO PERSON", app)
+
     def test_eclipse_brief_is_the_final_schedule_section(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         schedule_list = html.index('id="schedule-list"')
         transport = html.index('id="transport"')
-        budget = html.index('id="budget"')
         sources = html.index('id="sources"')
         eclipse = html.index('id="eclipse-brief"')
         schedule_end = html.index('</aside>')
         self.assertLess(schedule_list, transport)
-        self.assertLess(transport, budget)
-        self.assertLess(budget, sources)
+        self.assertLess(transport, sources)
         self.assertLess(sources, eclipse)
         self.assertLess(eclipse, schedule_end)
         final_fragment = html[eclipse:schedule_end]
