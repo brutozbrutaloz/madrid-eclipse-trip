@@ -63,16 +63,19 @@
   </main>
 
   <template id="event-template">
-    <button class="event-row" type="button">
-      <span class="event-time"></span>
-      <span class="event-node" aria-hidden="true"></span>
-      <span class="event-copy">
-        <strong class="event-title"></strong>
-        <span class="event-place"></span>
-        <span class="event-note"></span>
-        <span class="event-meta"></span>
-      </span>
-    </button>
+    <div class="event-row">
+      <input class="event-check" type="checkbox">
+      <button class="event-focus" type="button">
+        <span class="event-time"></span>
+        <span class="event-node" aria-hidden="true"></span>
+        <span class="event-copy">
+          <strong class="event-title"></strong>
+          <span class="event-place"></span>
+          <span class="event-note"></span>
+          <span class="event-meta"></span>
+        </span>
+      </button>
+    </div>
   </template>
 
   <noscript>Für die interaktive Karte und den aus itinerary.json geladenen Zeitplan muss JavaScript aktiviert sein.</noscript>

@@ -76,8 +76,12 @@ h1 em { color: var(--sun-soft); font-style: normal; }
 .day-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-bottom: 8px; }
 .day-group-head h3 { margin: 0; font-family: var(--serif); font-size: 23px; }
 .day-group-head p { margin: 0; color: var(--muted); font-size: 12px; }
-.event-row { width: 100%; display: grid; grid-template-columns: 86px 18px 1fr; gap: 9px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; cursor: pointer; }
+.event-row { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 7px; border-bottom: 1px solid var(--line); background: transparent; }
 .event-row:hover { background: rgba(255,250,242,.78); }
+.event-check { width: 19px; height: 19px; margin: 16px 0 0 3px; accent-color: var(--sun); cursor: pointer; }
+.event-focus { width: 100%; display: grid; grid-template-columns: 86px 18px minmax(0, 1fr); gap: 9px; padding: 14px 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.event-row.completed .event-title { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.event-row.completed .event-copy { opacity: .52; }
 .event-time { padding-top: 1px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .event-node { width: 11px; height: 11px; margin-top: 5px; border: 3px solid var(--day-color); border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2px var(--paper); }
 .event-row[data-type="eclipse"] .event-node { background: var(--night); border-color: var(--sun-soft); box-shadow: 0 0 0 3px var(--night); }
@@ -149,7 +153,8 @@ h1 em { color: var(--sun-soft); font-style: normal; }
   .map-legend { left: 9px; bottom: 9px; max-width: calc(100% - 18px); }
   .eclipse-brief { padding: 18px; }
   .eclipse-brief, .eclipse-brief h2, .totality-time { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
-  .event-row { grid-template-columns: 70px 14px minmax(0, 1fr); gap: 7px; }
+  .event-row { grid-template-columns: 27px minmax(0, 1fr); gap: 5px; }
+  .event-focus { grid-template-columns: 70px 14px minmax(0, 1fr); gap: 7px; }
   .event-note { font-size: 11px; }
   .transport-breakdown { grid-template-columns: 1fr; }
   .transport-total { align-items: flex-start; flex-direction: column; }

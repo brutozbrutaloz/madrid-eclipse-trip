@@ -53,8 +53,8 @@ class ItineraryContractTests(unittest.TestCase):
     def test_transport_recommendation_matches_the_planned_paid_journeys(self):
         transport = self.data["transport"]
         breakdown = {item["mode"]: item["journeys"] for item in transport["breakdown"]}
-        self.assertEqual(transport["plannedPaidJourneysPerPerson"], 21)
-        self.assertEqual(breakdown, {"Cercanías": 15, "Metro / EMT": 6})
+        self.assertEqual(transport["plannedPaidJourneysPerPerson"], 22)
+        self.assertEqual(breakdown, {"Cercanías": 15, "Metro / EMT": 7})
         self.assertEqual(sum(breakdown.values()), transport["plannedPaidJourneysPerPerson"])
         self.assertEqual(transport["freeAirportShuttleJourneys"], 2)
         self.assertEqual(transport["possibleExtraGuadalajaraBusJourneys"], 2)
@@ -100,6 +100,8 @@ class ItineraryContractTests(unittest.TestCase):
                 "arrival-free-afternoon",
                 "luggage-pickup-hotel-transfer",
                 "hotel-checkin-rest",
+                "san-bernardo-transfer",
+                "san-bernardo-free-window",
                 "old-town-first-walk",
                 "arrival-dinner",
                 "arrival-return",
@@ -115,8 +117,12 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertEqual(events[4]["title"], "Freie Zeit")
         self.assertEqual(events[4]["type"], "free")
         self.assertEqual((events[4]["start"], events[4]["end"]), ("12:15", "13:45"))
-        self.assertEqual((events[6]["start"], events[6]["title"]), ("15:00", "Check-in & Pause"))
-        self.assertFalse(any("Gepäck abstellen" in event["title"] for event in events))
+        self.assertEqual((events[6]["start"], events[6]["end"], events[6]["title"]), ("15:00", "15:30", "Check-in & Gepäck abstellen"))
+        self.assertEqual((events[7]["start"], events[7]["end"]), ("15:30", "16:30"))
+        self.assertIn("San Bernardo", events[7]["title"])
+        self.assertEqual((events[8]["start"], events[8]["end"], events[8]["type"]), ("16:30", "18:30", "free"))
+        self.assertIn("zwei Stunden", events[8]["note"])
+        self.assertFalse(any(event["start"] < "15:00" and "Gepäck abstellen" in event["title"] for event in events))
         self.assertFalse(any("club" in event["id"].lower() + event["title"].lower() + event["note"].lower() for event in events))
         self.assertFalse(any("BOE-A-2015-3442" in source["url"] for source in self.data["sources"]))
 
@@ -159,6 +165,15 @@ class StaticSiteContractTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for marker in ('id="map"', 'id="schedule"', 'id="transport"', 'data-day-filter', 'leaflet', 'aria-label="tagesfilter"'):
             self.assertIn(marker, html.lower())
+
+    def test_each_schedule_point_has_a_persistent_checkbox(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('class="event-check"', html)
+        self.assertIn('type="checkbox"', html)
+        self.assertIn("madrid-completed-events", app)
+        self.assertIn("checkbox.checked", app)
+        self.assertIn("localStorage.setItem", app)
 
     def test_eclipse_brief_is_the_final_schedule_section(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")

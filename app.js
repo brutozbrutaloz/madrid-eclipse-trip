@@ -1,6 +1,18 @@
+const COMPLETED_KEY = 'madrid-completed-events';
+
+function loadCompletedEvents() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(COMPLETED_KEY) || '[]');
+    return new Set(Array.isArray(stored) ? stored.filter(id => typeof id === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
 const state = {
   data: null,
   selected: localStorage.getItem('madrid-selected-day') || '2026-08-12',
+  completed: loadCompletedEvents(),
   map: null,
   layers: new Map(),
   markerByEvent: new Map()
@@ -146,8 +158,19 @@ function renderSchedule() {
       row.querySelector('.event-place').textContent = event.place;
       row.querySelector('.event-note').textContent = event.note;
       row.querySelector('.event-meta').textContent = `${euro(event.cost)} · ${event.durationMinutes} Min.`;
-      row.setAttribute('aria-label', `${event.start}, ${event.title}, ${event.place}`);
-      row.addEventListener('click', () => focusEvent(event));
+      const checkbox = row.querySelector('.event-check');
+      checkbox.checked = state.completed.has(event.id);
+      checkbox.setAttribute('aria-label', `${event.title} als erledigt markieren`);
+      row.classList.toggle('completed', checkbox.checked);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) state.completed.add(event.id);
+        else state.completed.delete(event.id);
+        localStorage.setItem(COMPLETED_KEY, JSON.stringify([...state.completed]));
+        row.classList.toggle('completed', checkbox.checked);
+      });
+      const focus = row.querySelector('.event-focus');
+      focus.setAttribute('aria-label', `${event.start}, ${event.title}, ${event.place}`);
+      focus.addEventListener('click', () => focusEvent(event));
       section.append(row);
     });
     els.list.append(section);

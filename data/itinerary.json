@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-08T19:15:13+00:00",
+  "updatedAt": "2026-08-09T12:34:26+00:00",
   "trip": {
     "title": "Madrid mit totaler Sonnenfinsternis",
     "subtitle": "Günstig, entspannt und mit viel freier Zeit",
@@ -31,21 +31,21 @@
     "priceNote": "Planungswerte, zuletzt geprüft am 08.08.2026. Öffnungszeiten, Fahrpläne und Preise vor Ort erneut bestätigen."
   },
   "transport": {
-    "plannedPaidJourneysPerPerson": 21,
+    "plannedPaidJourneysPerPerson": 22,
     "freeAirportShuttleJourneys": 2,
     "possibleExtraGuadalajaraBusJourneys": 2,
     "breakdown": [
       { "mode": "Cercanías", "journeys": 15, "note": "13 Fahrten innerhalb Madrids und 2 Fahrten Madrid–Guadalajara; Umstiege innerhalb der Cercanías gelten als eine Fahrt, wenn ihr die Sperren nicht verlasst." },
-      { "mode": "Metro / EMT", "journeys": 6, "note": "Vor allem Tattoo, Malasaña, Reina Sofía und Matadero; die genaue Wahl zwischen Metro und EMT kann spontan erfolgen." }
+      { "mode": "Metro / EMT", "journeys": 7, "note": "Vor allem San Bernardo, Tattoo, Malasaña, Reina Sofía und Matadero; die genaue Wahl zwischen Metro und EMT kann spontan erfolgen." }
     ],
     "recommendation": {
       "title": "Cronos für Cercanías + 10-Fahrten-Karte für Metro/EMT",
       "estimatedPerPerson": 32.38,
       "calculation": "Cercanías mit Cronos ca. 22,58 €: vier lokale Fahrten zu je 1,70 €, danach 40 % Rabatt auf neun weitere lokale Fahrten und die beiden Guadalajara-Fahrten. Dazu 7,30 € für 10 Metro-/EMT-Fahrten und einmalig 2,50 € für die Tarjeta Multi.",
-      "groupNote": "Bei zwei gemeinsam reisenden Personen kann eine Multi-Karte geteilt werden: 10 gemeinsame Validierungen plus 2 passende Einzelfahrten ergeben rund 6,40 € pro Person für Metro/EMT. Jede Person sollte für Cronos dieselbe eigene kontaktlose Bankkarte oder dasselbe Mobilgerät bei Ein- und Ausgang benutzen."
+      "groupNote": "Bei zwei gemeinsam reisenden Personen kann eine Multi-Karte geteilt werden: 10 gemeinsame Validierungen plus 4 passende Einzelfahrten ergeben rund 7,90 € pro Person für Metro/EMT. Zusammen mit Cronos sind das etwa 30,48 € pro Person. Jede Person sollte für Cronos dieselbe eigene kontaktlose Bankkarte oder dasselbe Mobilgerät bei Ein- und Ausgang benutzen."
     },
     "comparisons": [
-      { "title": "Empfehlung: Cronos + 10 Fahrten", "price": "ca. 32,38 € p. P.", "note": "Günstigste einfache Kombination für den aktuellen Plan; vier Metro-/EMT-Fahrten bleiben auf einer eigenen 10er-Karte übrig." },
+      { "title": "Empfehlung: Cronos + 10 Fahrten", "price": "ca. 32,38 € p. P.", "note": "Günstigste einfache Kombination für den aktuellen Plan; drei Metro-/EMT-Fahrten bleiben auf einer eigenen 10er-Karte übrig." },
       { "title": "Touristenticket Zone A · 7 Tage", "price": "54,20 € p. P.", "note": "43,20 € inklusive Multi-Karte und Flughafenzuschlag, aber Guadalajara liegt außerhalb: zwei Cercanías-Einzelfahrten zu je 5,50 € kommen hinzu." },
       { "title": "Touristenticket Zone T · 7 Tage", "price": "62,80 € p. P.", "note": "Deckt auch Guadalajara ab, ist für diesen Reiseplan aber deutlich teurer." }
     ],
@@ -102,10 +102,12 @@
         { "id": "arrival-short-break", "start": "11:35", "end": "12:15", "title": "Kurze Pause & leichtes Mittagessen", "place": "Atocha / Retiro-Süd", "note": "Bäckerei, Supermarkt oder günstiges Bocadillo in Bahnhofsnähe. Erst ankommen, Wasser auffüllen und nicht gleich zu viel Programm beginnen.", "cost": 8, "lat": 40.406975, "lon": -3.688601, "type": "food", "durationMinutes": 40, "modeToNext": "walk" },
         { "id": "arrival-free-afternoon", "start": "12:15", "end": "13:45", "title": "Freie Zeit", "place": "Retiro-Süd / Atocha", "note": "Im Schatten sitzen, kurz durch den südlichen Retiro spazieren oder einfach pausieren. Spätestens 13:45 zurück zum Schließfach; Punkt 5 bleibt bewusst freie Zeit.", "cost": 0, "lat": 40.408798, "lon": -3.68487, "type": "free", "durationMinutes": 90, "modeToNext": "walk" },
         { "id": "luggage-pickup-hotel-transfer", "start": "13:45", "end": "15:00", "title": "Gepäck holen & zur Unterkunft", "place": "Atocha → San Cristóbal Industrial", "note": "Schließfach öffnen, dann C3 ab Atocha und anschließend etwa 10–15 Minuten zu Fuß. Der großzügige Puffer fängt eine verpasste Bahn ab; nicht vor 15:00 Uhr an der Unterkunft einplanen.", "cost": 1.7, "lat": 40.333758, "lon": -3.703949, "type": "transit", "durationMinutes": 75, "modeToNext": "walk" },
-        { "id": "hotel-checkin-rest", "start": "15:00", "end": "16:30", "title": "Check-in & Pause", "place": "Calle Laguna del Marquesado 11", "note": "Jetzt regulär einchecken, duschen, auspacken und kurz hinlegen. Danach bleiben 45 Minuten für die direkte C3-Fahrt nach Sol.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "buffer", "durationMinutes": 90, "modeToNext": "transit" },
-        { "id": "old-town-first-walk", "start": "17:15", "end": "19:15", "title": "Sol, Plaza Mayor & Altstadt", "place": "Puerta del Sol", "note": "Kostenloser Orientierungsspaziergang. Mercado San Miguel nur anschauen; Essen dort ist meist teurer.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 120, "modeToNext": "walk" },
-        { "id": "arrival-dinner", "start": "19:15", "end": "20:15", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
-        { "id": "arrival-return", "start": "20:15", "end": "21:15", "title": "Früh zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
+        { "id": "hotel-checkin-rest", "start": "15:00", "end": "15:30", "title": "Check-in & Gepäck abstellen", "place": "Calle Laguna del Marquesado 11", "note": "Regulär einchecken, Gepäck ins Zimmer stellen und kurz frisch machen. Um 15:30 beginnt ohne weiteren Aufenthalt der Weg nach San Bernardo.", "cost": 0, "lat": 40.333758, "lon": -3.703949, "type": "buffer", "durationMinutes": 30, "modeToNext": "transit" },
+        { "id": "san-bernardo-transfer", "start": "15:30", "end": "16:30", "title": "Weg zur Metro San Bernardo", "place": "Unterkunft → Metro San Bernardo", "note": "Etwa 10–15 Minuten zur C3, bis Sol fahren und dort in die Metro L2 Richtung Cuatro Caminos umsteigen. An der Station San Bernardo aussteigen; Verbindung live prüfen.", "cost": 3.2, "lat": 40.429958, "lon": -3.705723, "type": "transit", "durationMinutes": 60, "modeToNext": "walk" },
+        { "id": "san-bernardo-free-window", "start": "16:30", "end": "18:30", "title": "Freies Zeitfenster", "place": "Metro San Bernardo / frei wählbar", "note": "Die zwei Stunden nach der Ankunft bleiben vollständig offen – ohne festes Programm und ohne Reservierung. Treffpunkt und spontane Pläne könnt ihr vor Ort bestimmen.", "cost": 0, "lat": 40.429958, "lon": -3.705723, "type": "free", "durationMinutes": 120, "modeToNext": "walk" },
+        { "id": "old-town-first-walk", "start": "18:30", "end": "20:00", "title": "Von San Bernardo Richtung Sol & Altstadt", "place": "San Bernardo → Gran Vía → Puerta del Sol", "note": "Entspannter Spaziergang Richtung Süden. Wenn ihr nach dem offenen Zeitfenster lieber dortbleibt, kann dieser Punkt spontan entfallen.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 90, "modeToNext": "walk" },
+        { "id": "arrival-dinner", "start": "20:00", "end": "21:00", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "arrival-return", "start": "21:00", "end": "22:00", "title": "Zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
       ]
     },
     {
