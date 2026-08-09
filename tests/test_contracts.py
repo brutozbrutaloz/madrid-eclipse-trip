@@ -187,6 +187,11 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertNotIn("renderBudget", app)
         self.assertNotIn("KOSTENRAHMEN PRO PERSON", app)
 
+    def test_app_module_is_cache_busted_to_prevent_mixed_deploys(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('type="module" src="app.js"', html)
+        self.assertIn("import(`./app.js?v=${Date.now()}`)", html)
+
     def test_eclipse_brief_is_the_final_schedule_section(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         schedule_list = html.index('id="schedule-list"')
