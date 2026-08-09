@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-09T12:34:26+00:00",
+  "updatedAt": "2026-08-09T13:03:10+00:00",
   "trip": {
     "title": "Madrid mit totaler Sonnenfinsternis",
     "subtitle": "Günstig, entspannt und mit viel freier Zeit",
@@ -18,10 +18,10 @@
   },
   "budget": {
     "currency": "EUR",
-    "estimatedPerPerson": 189,
+    "estimatedPerPerson": 197,
     "rangePerPerson": "165–220 €",
     "items": [
-      { "label": "Essen & Picknicks", "amount": 97, "note": "mit Supermarkt, Menú del día, günstigen Abendessen und begrenztem Mercado-Tasting" },
+      { "label": "Essen & Picknicks", "amount": 105, "note": "mit Supermarkt, Menú del día, einem Paella-Abendessen und begrenztem Mercado-Tasting" },
       { "label": "Nahverkehr & Ankunftsschließfach", "amount": 38, "note": "etwa 32,38 € ÖPNV pro Person plus anteiliges Atocha-Schließfach; bei zwei Personen günstiger teilbar" },
       { "label": "ISO-zertifizierte Finsternisbrille", "amount": 3, "note": "vorab kaufen, nicht improvisieren" },
       { "label": "Mini-Flash-Tattoo", "amount": 39, "note": "SINKPLY-Flash-Sheet ab 39 €; Motiv, Termin und Endpreis vorab bestätigen" },
@@ -106,7 +106,7 @@
         { "id": "san-bernardo-transfer", "start": "15:30", "end": "16:30", "title": "Weg zur Metro San Bernardo", "place": "Unterkunft → Metro San Bernardo", "note": "Etwa 10–15 Minuten zur C3, bis Sol fahren und dort in die Metro L2 Richtung Cuatro Caminos umsteigen. An der Station San Bernardo aussteigen; Verbindung live prüfen.", "cost": 3.2, "lat": 40.429958, "lon": -3.705723, "type": "transit", "durationMinutes": 60, "modeToNext": "walk" },
         { "id": "san-bernardo-free-window", "start": "16:30", "end": "18:30", "title": "Freies Zeitfenster", "place": "Metro San Bernardo / frei wählbar", "note": "Die zwei Stunden nach der Ankunft bleiben vollständig offen – ohne festes Programm und ohne Reservierung. Treffpunkt und spontane Pläne könnt ihr vor Ort bestimmen.", "cost": 0, "lat": 40.429958, "lon": -3.705723, "type": "free", "durationMinutes": 120, "modeToNext": "walk" },
         { "id": "old-town-first-walk", "start": "18:30", "end": "20:00", "title": "Von San Bernardo Richtung Sol & Altstadt", "place": "San Bernardo → Gran Vía → Puerta del Sol", "note": "Entspannter Spaziergang Richtung Süden. Wenn ihr nach dem offenen Zeitfenster lieber dortbleibt, kann dieser Punkt spontan entfallen.", "cost": 0, "lat": 40.416863, "lon": -3.703876, "type": "activity", "durationMinutes": 90, "modeToNext": "walk" },
-        { "id": "arrival-dinner", "start": "20:00", "end": "21:00", "title": "Bocadillo oder Tapas", "place": "Plaza Mayor / La Latina", "note": "Bocadillo de calamares oder 1–2 Tapas abseits der Hauptplätze; Ziel 8–12 €.", "cost": 10, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
+        { "id": "arrival-dinner", "start": "20:00", "end": "21:00", "title": "Paella-Abendessen", "place": "Plaza Mayor / La Latina", "note": "Eine frisch zubereitete Paella in einer Arrocería abseits der direktesten Touristenplätze wählen und möglichst teilen. Vor dem Hinsetzen Endpreis und Mindestbestellung prüfen; Ziel etwa 18 € pro Person und rund 30 Minuten Zubereitungszeit.", "cost": 18, "lat": 40.4152686, "lon": -3.7008917, "type": "food", "durationMinutes": 60, "modeToNext": "transit" },
         { "id": "arrival-return", "start": "21:00", "end": "22:00", "title": "Zurück ins Hotel", "place": "San Cristóbal Industrial", "note": "C3-Verbindung live prüfen; genug Energie für die nächsten Tage behalten.", "cost": 2, "lat": 40.331632, "lon": -3.699378, "type": "transit", "durationMinutes": 60 }
       ]
     },
