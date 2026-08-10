@@ -74,13 +74,18 @@ class ItineraryContractTests(unittest.TestCase):
                 "day5-lunch-malasana",
                 "day5-thrift-route",
                 "day5-uniqlo",
+                "day5-san-gines",
+                "day5-reina-transfer",
                 "reina-free",
                 "day5-dinner-return",
             ],
         )
         self.assertEqual((events[0]["start"], events[0]["end"], events[0]["title"]), ("10:00", "12:00", "Freier später Vormittag"))
-        self.assertEqual((events[5]["start"], events[5]["end"], events[5]["title"]), ("19:00", "21:00", "Reina Sofía – Gratiszeit prüfen"))
-        self.assertEqual((events[6]["start"], events[6]["end"], events[6]["title"]), ("21:00", "22:30", "Schnelles Abendessen & Hotel"))
+        self.assertEqual((events[5]["start"], events[5]["end"]), ("17:10", "17:50"))
+        self.assertIn("San Ginés", events[5]["title"])
+        self.assertEqual(events[5]["place"], "Chocolatería San Ginés, Pasadizo de San Ginés 5")
+        self.assertEqual((events[7]["start"], events[7]["end"], events[7]["title"]), ("19:00", "21:00", "Reina Sofía – Gratiszeit prüfen"))
+        self.assertEqual((events[8]["start"], events[8]["end"], events[8]["title"]), ("21:00", "22:30", "Schnelles Abendessen & Hotel"))
         self.assertIn("Thrift", events[3]["title"])
         self.assertIn("Uniqlo", events[4]["title"])
         self.assertIn("optionale Kleidungseinkäufe", self.data["budget"]["excluded"])
@@ -131,11 +136,20 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertFalse(any("club" in event["id"].lower() + event["title"].lower() + event["note"].lower() for event in events))
         self.assertFalse(any("BOE-A-2015-3442" in source["url"] for source in self.data["sources"]))
 
-    def test_monday_replaces_prado_with_mercado_and_uses_it_as_main_evening_meal(self):
+    def test_monday_adds_mercadona_and_free_culture_before_the_mercado(self):
         monday = next(day for day in self.data["days"] if day["date"] == "2026-08-10")
         events = monday["events"]
         self.assertNotIn("prado-free", [event["id"] for event in events])
-        self.assertFalse(any("Prado" in event["title"] for event in events))
+        mercadona = next(event for event in events if event["id"] == "day2-mercadona")
+        self.assertEqual((mercadona["start"], mercadona["end"]), ("09:00", "09:25"))
+        self.assertEqual(mercadona["place"], "Mercadona, Calle de San Dalmacio 2")
+        thyssen = next(event for event in events if event["id"] == "day2-thyssen-free")
+        self.assertEqual((thyssen["start"], thyssen["end"], thyssen["cost"]), ("13:15", "15:45", 0))
+        self.assertIn("kostenlos", thyssen["title"].lower())
+        culture_window = [event for event in events if "13:15" <= event["start"] and event["end"] <= "18:00"]
+        self.assertEqual(culture_window[0]["start"], "13:15")
+        self.assertEqual(culture_window[-1]["end"], "18:00")
+        self.assertTrue(all(event["cost"] == 0 for event in culture_window))
         market = next(event for event in events if event["id"] == "mercado-san-miguel")
         self.assertEqual((market["start"], market["end"]), ("18:00", "19:30"))
         self.assertEqual(market["type"], "food")
@@ -146,6 +160,10 @@ class ItineraryContractTests(unittest.TestCase):
         tuesday = next(day for day in self.data["days"] if day["date"] == "2026-08-11")
         events = tuesday["events"]
         self.assertNotIn("casa-campo", [event["id"] for event in events])
+        los_gatos = next(event for event in events if event["id"] == "day3-lunch")
+        self.assertIn("Los Gatos", los_gatos["title"])
+        self.assertEqual(los_gatos["place"], "Los Gatos, Calle de Jesús 2, Centro")
+        self.assertIn("keinen Alkohol", los_gatos["note"])
         tattoo = next(event for event in events if event["id"] == "sinkply-flash-tattoo")
         self.assertEqual((tattoo["start"], tattoo["end"]), ("17:00", "19:00"))
         self.assertEqual(tattoo["cost"], 39)
