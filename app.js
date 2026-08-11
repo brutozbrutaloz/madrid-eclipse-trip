@@ -1,4 +1,5 @@
 const COMPLETED_KEY = 'madrid-completed-events';
+const TATTOO_FILTER = 'tattoo';
 
 function loadCompletedEvents() {
   try {
@@ -64,6 +65,11 @@ function popup(event) {
   return `<div class="popup-time">${event.start}–${event.end}</div><div class="popup-title">${escapeHtml(event.title)}</div><div>${escapeHtml(event.place)}</div><p>${escapeHtml(event.note)}</p><a class="popup-link" href="${mapsLink(event)}" target="_blank" rel="noreferrer">In Google Maps öffnen ↗</a>`;
 }
 
+function tattooPopup(stop) {
+  const routeTime = stop.walkFromPreviousMinutes ? `${stop.walkFromPreviousMinutes} Min. Fußweg` : 'Start';
+  return `<div class="popup-time">${routeTime}</div><div class="popup-title">${escapeHtml(stop.title)}</div><div>${escapeHtml(stop.address)}</div><p>${escapeHtml(stop.walkInNote)}</p><a class="popup-link" href="${mapsLink(stop)}" target="_blank" rel="noreferrer">In Google Maps öffnen ↗</a>`;
+}
+
 function buildMapLayers() {
   state.data.days.forEach(day => {
     const group = L.layerGroup();
@@ -86,6 +92,25 @@ function buildMapLayers() {
     });
     state.layers.set(day.date, group);
   });
+
+  const tour = state.data.tattooTour;
+  const tattooGroup = L.layerGroup();
+  tour.stops.forEach((stop, index) => {
+    const marker = L.marker([stop.lat, stop.lon], { icon: markerIcon(index + 1, tour.color) })
+      .bindPopup(tattooPopup(stop));
+    marker.addTo(tattooGroup);
+    state.markerByEvent.set(stop.id, marker);
+
+    const next = tour.stops[index + 1];
+    if (!next) return;
+    L.polyline([[stop.lat, stop.lon], [next.lat, next.lon]], {
+      color: tour.color,
+      weight: 3,
+      opacity: .8,
+      interactive: false
+    }).addTo(tattooGroup);
+  });
+  state.layers.set(TATTOO_FILTER, tattooGroup);
 }
 
 function selectedDays() {
@@ -93,13 +118,16 @@ function selectedDays() {
 }
 
 function fitVisible() {
-  const points = selectedDays().flatMap(day => day.events.filter(event => Number.isFinite(event.lat)).map(event => [event.lat, event.lon]));
+  const points = state.selected === TATTOO_FILTER
+    ? state.data.tattooTour.stops.map(stop => [stop.lat, stop.lon])
+    : selectedDays().flatMap(day => day.events.filter(event => Number.isFinite(event.lat)).map(event => [event.lat, event.lon]));
   if (points.length) state.map.fitBounds(points, { padding: [35, 35], maxZoom: state.selected === 'all' ? 9 : 13 });
 }
 
 function renderMap() {
   state.layers.forEach(layer => state.map.removeLayer(layer));
-  selectedDays().forEach(day => state.layers.get(day.date).addTo(state.map));
+  if (state.selected === TATTOO_FILTER) state.layers.get(TATTOO_FILTER).addTo(state.map);
+  else selectedDays().forEach(day => state.layers.get(day.date).addTo(state.map));
   window.setTimeout(() => { state.map.invalidateSize(); fitVisible(); }, 50);
 }
 
@@ -113,6 +141,15 @@ function renderFilters() {
     button.textContent = day.label.replace(/, \d+\. August/, '');
     button.title = day.theme;
     els.filters.append(button);
+    if (day.date === '2026-08-11') {
+      const tattooButton = document.createElement('button');
+      tattooButton.type = 'button';
+      tattooButton.className = 'day-filter tattoo-filter';
+      tattooButton.dataset.dayFilter = TATTOO_FILTER;
+      tattooButton.textContent = state.data.tattooTour.label;
+      tattooButton.title = state.data.tattooTour.title;
+      els.filters.append(tattooButton);
+    }
   });
   document.querySelectorAll('[data-day-filter]').forEach(button => {
     button.classList.toggle('active', button.dataset.dayFilter === state.selected);
@@ -133,7 +170,51 @@ function renderEclipse() {
     <p class="alert-line"><strong>Nicht Cercedilla:</strong> ${escapeHtml(e.rejectedOption)} <a href="${e.source}" target="_blank" rel="noreferrer">IGN prüfen ↗</a></p>`;
 }
 
+function renderTattooTour() {
+  const tour = state.data.tattooTour;
+  els.list.replaceChildren();
+  els.title.textContent = tour.title;
+  els.summary.textContent = `${tour.stops.length} Studios · ${tour.totalWalkingMinutes} Min. reine Gehzeit · ${tour.estimatedTotalMinutes} Min. Gesamtzeit`;
+
+  const section = document.createElement('section');
+  section.className = 'day-group tattoo-group';
+  section.style.setProperty('--day-color', tour.color);
+  section.innerHTML = `<div class="day-group-head"><h3>${escapeHtml(tour.route)}</h3><p>${escapeHtml(tour.note)}</p></div>`;
+
+  tour.stops.forEach((stop, index) => {
+    const row = els.template.content.firstElementChild.cloneNode(true);
+    row.dataset.eventId = stop.id;
+    row.dataset.type = 'tattoo';
+    row.style.setProperty('--day-color', tour.color);
+    row.querySelector('.event-time').textContent = stop.walkFromPreviousMinutes ? `${stop.walkFromPreviousMinutes} Min.` : 'Start';
+    row.querySelector('.event-title').textContent = `${index + 1}. ${stop.title}`;
+    row.querySelector('.event-place').textContent = stop.address;
+    row.querySelector('.event-note').textContent = stop.walkInNote;
+    const walkInLabel = stop.walkInStatus === 'official' ? 'Studio-bestätigter Walk-in' : 'Aktuell gemeldeter Walk-in';
+    row.querySelector('.event-meta').textContent = `${walkInLabel} · ${stop.styles}`;
+    const checkbox = row.querySelector('.event-check');
+    checkbox.checked = state.completed.has(stop.id);
+    checkbox.setAttribute('aria-label', `${stop.title} als geprüft markieren`);
+    row.classList.toggle('completed', checkbox.checked);
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) state.completed.add(stop.id);
+      else state.completed.delete(stop.id);
+      localStorage.setItem(COMPLETED_KEY, JSON.stringify([...state.completed]));
+      row.classList.toggle('completed', checkbox.checked);
+    });
+    const focus = row.querySelector('.event-focus');
+    focus.setAttribute('aria-label', `${stop.title}, ${stop.address}`);
+    focus.addEventListener('click', () => focusEvent(stop));
+    section.append(row);
+  });
+  els.list.append(section);
+}
+
 function renderSchedule() {
+  if (state.selected === TATTOO_FILTER) {
+    renderTattooTour();
+    return;
+  }
   const days = selectedDays();
   els.list.replaceChildren();
   els.title.textContent = state.selected === 'all' ? 'Alle sechs Tage' : days[0].theme;
@@ -210,6 +291,9 @@ function selectDay(day) {
   renderEclipse();
   renderSchedule();
   renderMap();
+  const tattooSelected = day === TATTOO_FILTER;
+  els.transport.hidden = tattooSelected;
+  els.sources.hidden = tattooSelected;
 }
 
 async function start() {
@@ -217,7 +301,7 @@ async function start() {
     const response = await fetch(`data/itinerary.json?v=${Date.now()}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.data = await response.json();
-    if (state.selected !== 'all' && !state.data.days.some(day => day.date === state.selected)) state.selected = 'all';
+    if (state.selected !== 'all' && state.selected !== TATTOO_FILTER && !state.data.days.some(day => day.date === state.selected)) state.selected = 'all';
     initMap();
     buildMapLayers();
     renderTransport();
