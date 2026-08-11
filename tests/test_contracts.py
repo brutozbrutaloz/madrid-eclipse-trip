@@ -53,8 +53,8 @@ class ItineraryContractTests(unittest.TestCase):
     def test_transport_recommendation_matches_the_planned_paid_journeys(self):
         transport = self.data["transport"]
         breakdown = {item["mode"]: item["journeys"] for item in transport["breakdown"]}
-        self.assertEqual(transport["plannedPaidJourneysPerPerson"], 23)
-        self.assertEqual(breakdown, {"Cercanías": 15, "Metro / EMT": 8})
+        self.assertEqual(transport["plannedPaidJourneysPerPerson"], 22)
+        self.assertEqual(breakdown, {"Cercanías": 15, "Metro / EMT": 7})
         self.assertEqual(sum(breakdown.values()), transport["plannedPaidJourneysPerPerson"])
         self.assertEqual(transport["freeAirportShuttleJourneys"], 2)
         self.assertEqual(transport["possibleExtraGuadalajaraBusJourneys"], 2)
@@ -71,8 +71,6 @@ class ItineraryContractTests(unittest.TestCase):
             [
                 "day5-free-morning",
                 "day5-malasana-commute",
-                "day5-cuchi-cuchi",
-                "day5-cuchi-to-malasana",
                 "day5-lunch-malasana",
                 "day5-thrift-route",
                 "day5-uniqlo",
@@ -83,13 +81,13 @@ class ItineraryContractTests(unittest.TestCase):
             ],
         )
         self.assertEqual((events[0]["start"], events[0]["end"], events[0]["title"]), ("10:00", "12:00", "Freier später Vormittag"))
-        self.assertEqual((events[7]["start"], events[7]["end"]), ("17:10", "17:50"))
-        self.assertIn("San Ginés", events[7]["title"])
-        self.assertEqual(events[7]["place"], "Chocolatería San Ginés, Pasadizo de San Ginés 5")
-        self.assertEqual((events[9]["start"], events[9]["end"], events[9]["title"]), ("19:00", "21:00", "Reina Sofía – Gratiszeit prüfen"))
-        self.assertEqual((events[10]["start"], events[10]["end"], events[10]["title"]), ("21:00", "22:30", "Schnelles Abendessen & Hotel"))
-        self.assertIn("Thrift", events[5]["title"])
-        self.assertIn("Uniqlo", events[6]["title"])
+        self.assertEqual((events[5]["start"], events[5]["end"]), ("17:10", "17:50"))
+        self.assertIn("San Ginés", events[5]["title"])
+        self.assertEqual(events[5]["place"], "Chocolatería San Ginés, Pasadizo de San Ginés 5")
+        self.assertEqual((events[7]["start"], events[7]["end"], events[7]["title"]), ("19:00", "21:00", "Reina Sofía – Gratiszeit prüfen"))
+        self.assertEqual((events[8]["start"], events[8]["end"], events[8]["title"]), ("21:00", "22:30", "Schnelles Abendessen & Hotel"))
+        self.assertIn("Thrift", events[3]["title"])
+        self.assertIn("Uniqlo", events[4]["title"])
         self.assertIn("optionale Kleidungseinkäufe", self.data["budget"]["excluded"])
         for current, following in zip(events, events[1:]):
             self.assertLessEqual(current["end"], following["start"])
@@ -187,8 +185,9 @@ class ItineraryContractTests(unittest.TestCase):
                 "tattoo-magic",
                 "tattoo-crane",
                 "tattoo-sorry-mom",
-                "tattoo-eterna-locura",
                 "tattoo-aloha",
+                "tattoo-eterna-locura",
+                "tattoo-cuchi-cuchi",
                 "tattoo-kult",
                 "tattoo-cobra",
                 "tattoo-black-vibora",
@@ -200,11 +199,19 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertTrue(all(stop["walkFromPreviousMinutes"] > 0 for stop in tour["stops"][1:]))
         ids = []
         official_walk_ins = 0
+        studio_count = 0
         for stop in tour["stops"]:
             ids.append(stop["id"])
-            self.assertIn(stop["walkInStatus"], {"official", "reported"})
-            official_walk_ins += stop["walkInStatus"] == "official"
-            self.assertIn("Walk-in", stop["walkInNote"])
+            if stop["kind"] == "studio":
+                studio_count += 1
+                self.assertIn(stop["walkInStatus"], {"official", "reported"})
+                official_walk_ins += stop["walkInStatus"] == "official"
+                self.assertIn("Walk-in", stop["walkInNote"])
+            else:
+                self.assertEqual(stop["kind"], "shop")
+                self.assertEqual(stop["id"], "tattoo-cuchi-cuchi")
+                self.assertEqual(stop["address"], "Calle de Bravo Murillo 105")
+                self.assertIn("Geschenkladen", stop["note"])
             self.assertTrue(stop["source"].startswith("https://"))
             self.assertIsInstance(stop["lat"], (int, float))
             self.assertIsInstance(stop["lon"], (int, float))
@@ -215,7 +222,8 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         scheduled_ids = {event["id"] for day in self.data["days"] for event in day["events"]}
         self.assertTrue(set(ids).isdisjoint(scheduled_ids))
-        self.assertEqual(official_walk_ins, len(tour["stops"]))
+        self.assertEqual(studio_count, 10)
+        self.assertEqual(official_walk_ins, studio_count)
 
     def test_tattoo_filter_is_inserted_after_tuesday_and_has_its_own_renderer(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
@@ -224,24 +232,23 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertIn("function renderTattooTour()", app)
         self.assertIn("`${stop.walkFromPreviousMinutes} Min.`", app)
         self.assertIn("tour.totalWalkingMinutes", app)
+        self.assertIn("stop.kind === 'studio'", app)
+        self.assertIn("studioCount", app)
 
-    def test_thursday_adds_cuchi_cuchi_before_the_southbound_malasana_route(self):
+    def test_cuchi_cuchi_is_removed_from_thursday_and_added_to_tattoo_route(self):
         thursday = next(day for day in self.data["days"] if day["date"] == "2026-08-13")
-        events = thursday["events"]
-        ids = [event["id"] for event in events]
-        cuchi_index = ids.index("day5-cuchi-cuchi")
-        self.assertLess(cuchi_index, ids.index("day5-lunch-malasana"))
-        cuchi = events[cuchi_index]
-        self.assertEqual((cuchi["start"], cuchi["end"]), ("13:00", "13:30"))
-        self.assertEqual(cuchi["place"], "Regalos Cuchi Cuchi, C. de Bravo Murillo 105")
+        self.assertFalse(any("cuchi" in event["id"] for event in thursday["events"]))
+        tour = self.data["tattooTour"]
+        cuchi_index = next(index for index, stop in enumerate(tour["stops"]) if stop["id"] == "tattoo-cuchi-cuchi")
+        cuchi = tour["stops"][cuchi_index]
+        self.assertEqual(cuchi["kind"], "shop")
+        self.assertEqual(cuchi["title"], "Regalos Cuchi Cuchi")
         self.assertAlmostEqual(cuchi["lat"], 40.447873, places=5)
         self.assertAlmostEqual(cuchi["lon"], -3.7040102, places=5)
-        self.assertIn("Geschenkladen", cuchi["note"])
-        walk = events[cuchi_index + 1]
-        self.assertEqual(walk["id"], "day5-cuchi-to-malasana")
-        self.assertEqual((walk["start"], walk["end"]), ("13:30", "13:50"))
-        self.assertIn("Linie 1", walk["note"])
-        self.assertEqual(next(event for event in events if event["id"] == "reina-free")["start"], "19:00")
+        self.assertEqual(tour["stops"][cuchi_index - 1]["id"], "tattoo-eterna-locura")
+        self.assertEqual(tour["stops"][cuchi_index + 1]["id"], "tattoo-kult")
+        self.assertNotIn("start", cuchi)
+        self.assertNotIn("end", cuchi)
 
     def test_budget_includes_flash_tattoo_and_item_sum_matches_estimate(self):
         budget = self.data["budget"]

@@ -67,7 +67,8 @@ function popup(event) {
 
 function tattooPopup(stop) {
   const routeTime = stop.walkFromPreviousMinutes ? `${stop.walkFromPreviousMinutes} Min. Fußweg` : 'Start';
-  return `<div class="popup-time">${routeTime}</div><div class="popup-title">${escapeHtml(stop.title)}</div><div>${escapeHtml(stop.address)}</div><p>${escapeHtml(stop.walkInNote)}</p><a class="popup-link" href="${mapsLink(stop)}" target="_blank" rel="noreferrer">In Google Maps öffnen ↗</a>`;
+  const note = stop.kind === 'studio' ? stop.walkInNote : stop.note;
+  return `<div class="popup-time">${routeTime}</div><div class="popup-title">${escapeHtml(stop.title)}</div><div>${escapeHtml(stop.address)}</div><p>${escapeHtml(note)}</p><a class="popup-link" href="${mapsLink(stop)}" target="_blank" rel="noreferrer">In Google Maps öffnen ↗</a>`;
 }
 
 function buildMapLayers() {
@@ -172,9 +173,11 @@ function renderEclipse() {
 
 function renderTattooTour() {
   const tour = state.data.tattooTour;
+  const studioCount = tour.stops.filter(stop => stop.kind === 'studio').length;
+  const extraStopCount = tour.stops.length - studioCount;
   els.list.replaceChildren();
   els.title.textContent = tour.title;
-  els.summary.textContent = `${tour.stops.length} Studios · ${tour.totalWalkingMinutes} Min. reine Gehzeit · ${tour.estimatedTotalMinutes} Min. Gesamtzeit`;
+  els.summary.textContent = `${studioCount} Studios · ${extraStopCount} Zwischenstopp · ${tour.totalWalkingMinutes} Min. reine Gehzeit · ${tour.estimatedTotalMinutes} Min. Gesamtzeit`;
 
   const section = document.createElement('section');
   section.className = 'day-group tattoo-group';
@@ -189,12 +192,13 @@ function renderTattooTour() {
     row.querySelector('.event-time').textContent = stop.walkFromPreviousMinutes ? `${stop.walkFromPreviousMinutes} Min.` : 'Start';
     row.querySelector('.event-title').textContent = `${index + 1}. ${stop.title}`;
     row.querySelector('.event-place').textContent = stop.address;
-    row.querySelector('.event-note').textContent = stop.walkInNote;
+    const isStudio = stop.kind === 'studio';
+    row.querySelector('.event-note').textContent = isStudio ? stop.walkInNote : stop.note;
     const walkInLabel = stop.walkInStatus === 'official' ? 'Studio-bestätigter Walk-in' : 'Aktuell gemeldeter Walk-in';
-    row.querySelector('.event-meta').textContent = `${walkInLabel} · ${stop.styles}`;
+    row.querySelector('.event-meta').textContent = isStudio ? `${walkInLabel} · ${stop.styles}` : stop.category;
     const checkbox = row.querySelector('.event-check');
     checkbox.checked = state.completed.has(stop.id);
-    checkbox.setAttribute('aria-label', `${stop.title} als geprüft markieren`);
+    checkbox.setAttribute('aria-label', `${stop.title} als ${isStudio ? 'geprüft' : 'besucht'} markieren`);
     row.classList.toggle('completed', checkbox.checked);
     checkbox.addEventListener('change', () => {
       if (checkbox.checked) state.completed.add(stop.id);
