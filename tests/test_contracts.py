@@ -180,7 +180,21 @@ class ItineraryContractTests(unittest.TestCase):
     def test_independent_tattoo_tour_has_confirmed_walk_ins_and_duration_only(self):
         tour = self.data["tattooTour"]
         self.assertEqual(tour["filterId"], "tattoo")
-        self.assertGreaterEqual(len(tour["stops"]), 10)
+        self.assertEqual(
+            [stop["id"] for stop in tour["stops"]],
+            [
+                "tattoo-sinkply",
+                "tattoo-magic",
+                "tattoo-crane",
+                "tattoo-sorry-mom",
+                "tattoo-eterna-locura",
+                "tattoo-aloha",
+                "tattoo-kult",
+                "tattoo-cobra",
+                "tattoo-black-vibora",
+                "tattoo-ink-sweet",
+            ],
+        )
         self.assertEqual(tour["totalWalkingMinutes"], sum(stop["walkFromPreviousMinutes"] for stop in tour["stops"]))
         self.assertEqual(tour["stops"][0]["walkFromPreviousMinutes"], 0)
         self.assertTrue(all(stop["walkFromPreviousMinutes"] > 0 for stop in tour["stops"][1:]))
@@ -201,7 +215,7 @@ class ItineraryContractTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         scheduled_ids = {event["id"] for day in self.data["days"] for event in day["events"]}
         self.assertTrue(set(ids).isdisjoint(scheduled_ids))
-        self.assertGreaterEqual(official_walk_ins, 3)
+        self.assertEqual(official_walk_ins, len(tour["stops"]))
 
     def test_tattoo_filter_is_inserted_after_tuesday_and_has_its_own_renderer(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
